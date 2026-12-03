@@ -1,1 +1,0 @@
-hy2://yRty8lNKfoHi9ASEcv9wWN52vchlUmi4DwhV3nLLk5E@31.58.171.115:443?alpn=h3&auth=yRty8lNKfoHi9ASEcv9wWN52vchlUmi4DwhV3nLLk5E&insecure=1&obfs=salamander&obfs-password=u7O1AmeRcR_oogJzlY3HnVddMwdx-0oo&sni=31.58.171.115#%F0%9F%87%B1%F0%9F%87%BB%20%D0%9B%D0%B0%D1%82%D0%B2%D0%B8%D1%8F%20%7C%20HYSTERIA2
