@@ -4,6 +4,7 @@ import re
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -12,7 +13,7 @@ from urllib.parse import urlsplit, parse_qs, unquote, quote
 import requests
 
 
-VERSION = "9.1"
+VERSION = "9.2"
 
 TEST_URLS = {
     "google": ("https://www.gstatic.com/generate_204", (204,)),
@@ -27,11 +28,19 @@ IP_SERVICES = (
     "https://ipwho.is/",
 )
 
-TIMEOUT = 6
+# Разрешённые протоколы: vless и hysteria2 (vmess, ss, trojan отключены)
+ALLOWED_PROTOCOLS = ("vless", "hysteria2")
+
+# Неохотная проверка США: максимум US-серверов на один прогон
+MAX_US_CHECKS = 15
+_US_LOCK = threading.Lock()
+_US_CHECKED_COUNT = 0
+
+TIMEOUT = 8
 START_TIMEOUT = 5
-RETRIES = 1
-RETRY_DELAY = 0.0
-STABILITY_CHECKS = 0
+RETRIES = 2
+RETRY_DELAY = 0.5
+STABILITY_CHECKS = 1
 
 WORKERS = 10
 SING_BOX = "sing-box"
@@ -91,6 +100,33 @@ COUNTRIES = {
     "AE": ("🇦🇪", "ОАЭ"),
     "TW": ("🇹🇼", "Тайвань"),
 }
+
+
+def reset_us_counter():
+    global _US_CHECKED_COUNT
+    with _US_LOCK:
+        _US_CHECKED_COUNT = 0
+
+
+def _looks_like_us(link, host):
+    low_link = (link or "").lower()
+    low_host = (host or "").lower()
+    if low_host.endswith(".us"):
+        return True
+    if re.search(r"(?:^|[\s_\-|/])(us|usa|сша)(?:$|[\s_\-|/])", unquote(low_link)):
+        return True
+    return False
+
+
+def _reserve_us_slot():
+    global _US_CHECKED_COUNT
+    if MAX_US_CHECKS <= 0:
+        return False
+    with _US_LOCK:
+        if _US_CHECKED_COUNT >= MAX_US_CHECKS:
+            return False
+        _US_CHECKED_COUNT += 1
+        return True
 
 
 def decode_b64(value):
@@ -211,97 +247,14 @@ def transport_config(params):
     raise ValueError(f"Unsupported transport: {kind}")
 
 
-def parse_vmess(link):
-    raw = link[len("vmess://"):].split("#", 1)[0].strip()
-    decoded_json = decode_b64(raw)
-    if not decoded_json:
-        raise ValueError("Invalid VMess base64")
-    data = json.loads(decoded_json)
-
-    host = data.get("add")
-    uuid = data.get("id")
-    if not host or not uuid or not data.get("port"):
-        raise ValueError("Invalid VMess configuration")
-    port = check_port(data.get("port"))
-
-    network = (data.get("net") or "tcp").lower()
-    path = data.get("path") or "/"
-    params = {
-        "security": [data.get("tls") or ""],
-        "sni": [data.get("sni") or data.get("host") or ""],
-        "type": [network],
-        "path": [path],
-        "host": [data.get("host") or ""],
-        "fp": [data.get("fp") or ""],
-        "alpn": [data.get("alpn") or ""],
-        "serviceName": [data.get("path") or ""],
-    }
-
-    outbound = {
-        "type": "vmess",
-        "tag": "proxy",
-        "server": host,
-        "server_port": port,
-        "uuid": uuid,
-        "security": data.get("scy") or "auto",
-        "alter_id": int(data.get("aid") or 0),
-    }
-    outbound.update(tls_config(params, host))
-    outbound.update(transport_config(params))
-    return outbound
-
-
-def parse_ss(link):
-    parsed = urlsplit(link)
-    params = parse_qs(parsed.query)
-    if first(params, "plugin"):
-        raise ValueError("Shadowsocks plugins are not supported")
-
-    if parsed.hostname and parsed.port:
-        host = parsed.hostname
-        port = check_port(parsed.port)
-        username = unquote(parsed.username or "")
-        password = unquote(parsed.password or "")
-        if not password:
-            decoded = decode_b64(username)
-            if ":" not in decoded:
-                raise ValueError("Unsupported Shadowsocks format")
-            method, password = decoded.split(":", 1)
-        else:
-            method = username
-    else:
-        raw = link[len("ss://"):].split("#", 1)[0].split("?", 1)[0]
-        decoded = decode_b64(raw)
-        if "@" not in decoded:
-            raise ValueError("Unsupported Shadowsocks format")
-        credentials, address = decoded.rsplit("@", 1)
-        if ":" not in credentials:
-            raise ValueError("Unsupported Shadowsocks format")
-        method, password = credentials.split(":", 1)
-        address_parsed = urlsplit("//" + address)
-        host = address_parsed.hostname
-        if not host or not address_parsed.port:
-            raise ValueError("Missing server address or port")
-        port = check_port(address_parsed.port)
-
-    return {
-        "type": "shadowsocks",
-        "tag": "proxy",
-        "server": host,
-        "server_port": port,
-        "method": method,
-        "password": password,
-    }
-
-
 def parse_link(link):
     link = link.strip()
     scheme = link.split("://", 1)[0].lower()
+    if scheme == "hy2":
+        scheme = "hysteria2"
 
-    if scheme == "vmess":
-        return parse_vmess(link)
-    if scheme == "ss":
-        return parse_ss(link)
+    if scheme not in ALLOWED_PROTOCOLS:
+        raise ValueError(f"Protocol disabled/unsupported: {scheme}")
 
     parsed = urlsplit(link)
     params = parse_qs(parsed.query)
@@ -333,25 +286,7 @@ def parse_link(link):
         outbound.update(transport_config(params))
         return outbound
 
-    if scheme == "trojan":
-        secret = password or username
-        if not secret:
-            raise ValueError("Trojan without password")
-        tls_params = dict(params)
-        if not first(params, "security"):
-            tls_params["security"] = ["tls"]
-        outbound = {
-            "type": "trojan",
-            "tag": "proxy",
-            "server": host,
-            "server_port": port,
-            "password": secret,
-        }
-        outbound.update(tls_config(tls_params, host))
-        outbound.update(transport_config(params))
-        return outbound
-
-    if scheme in ("hysteria2", "hy2"):
+    if scheme == "hysteria2":
         secret = password or username
         if not secret:
             raise ValueError("Hysteria2 without password")
@@ -454,15 +389,6 @@ def make_server_name(outbound, country_code=None, country_name=None):
 
 
 def rename_link(link, name):
-    if link.lower().startswith("vmess://"):
-        try:
-            raw = link[len("vmess://"):].split("#", 1)[0]
-            data = json.loads(decode_b64(raw))
-            data["ps"] = name
-            encoded = base64.b64encode(json.dumps(data, ensure_ascii=False).encode("utf-8")).decode("ascii")
-            return "vmess://" + encoded
-        except Exception:
-            pass
     base_link = link.split("#", 1)[0]
     return f"{base_link}#{quote(name)}"
 
@@ -516,6 +442,11 @@ def check_link(link):
         results["host"] = outbound["server"]
         results["port"] = outbound["server_port"]
 
+        if _looks_like_us(link, outbound["server"]) and not _reserve_us_slot():
+            results["country_code"] = "US"
+            results["error"] = "US skipped (reluctant US check limit reached)"
+            return results
+
         port = get_free_port()
         config = {
             "log": {"level": "error"},
@@ -551,6 +482,7 @@ def check_link(link):
 
                 if ok and STABILITY_CHECKS > 0:
                     for _ in range(STABILITY_CHECKS):
+                        time.sleep(0.3)
                         again, _ping = test_endpoint(session, url, proxies, statuses, retries=1)
                         if not again:
                             ok = False
@@ -568,7 +500,12 @@ def check_link(link):
                 results["working"] = all(sites.get(name) for name in REQUIRED_SITES)
 
                 if results["working"]:
-                    results.update(check_ip(proxy))
+                    ip_info = check_ip(proxy)
+                    results.update(ip_info)
+                    if (results.get("country_code") or "").upper() == "US" and not _reserve_us_slot():
+                        results["working"] = False
+                        results["error"] = "US skipped after GeoIP (limit reached)"
+                        return results
 
                 results["server_name"] = make_server_name(
                     outbound, results.get("country_code"), results.get("country")
@@ -587,6 +524,7 @@ def check_link(link):
 
 
 def check_links_parallel(links, max_workers=WORKERS):
+    reset_us_counter()
     items = list(links)
     out = [None] * len(items)
     with ThreadPoolExecutor(max_workers=max(1, int(max_workers))) as pool:
