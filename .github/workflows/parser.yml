@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests
+          pip install requests urllib3
 
       - name: Install sing-box
         shell: bash
@@ -79,7 +79,7 @@ jobs:
           git add subscription.txt stats.json servers.json results/
           if ! git diff --cached --quiet; then
             git commit -m "Update Flogger VPN subscription [Auto 2h]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No changes to save"
