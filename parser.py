@@ -11,7 +11,7 @@ from urllib.parse import urlsplit, parse_qs, unquote, urljoin, quote
 
 import requests
 import urllib3
-from checker import check_link
+from checker import check_link, check_links_parallel
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -23,7 +23,8 @@ SUBSCRIPTION_FILE = ROOT / "subscription.txt"
 RESULTS_DIR = ROOT / "results"
 STATS_FILE = ROOT / "stats.json"
 
-MAX_SERVERS = 50
+MAX_SERVERS = 70
+CHECK_WORKERS = 10
 SERVER_TTL_HOURS = 24  # сервер, которого уже сутки нет ни в одном источнике, удаляется
 # Оформление подписки в клиенте (читается из первых строк subscription.txt)
 PROFILE_TITLE = "Flogger VPN"
@@ -34,7 +35,7 @@ SERVER_MAX_AGE_HOURS = 48  # сервер старше этого возраст
 MIN_SERVERS = 10  # если свежих меньше, подписку добирают старыми, чтобы она не опустела
 HISTORY_DAYS = 30  # сколько дней помнить, когда сервер впервые появился
 MAX_PING = 1500  # мс; более медленные серверы не попадают в подписку
-VERSION = "8.8"
+VERSION = "8.9"
 
 ALLOWED = (
     "vless://",
@@ -146,7 +147,6 @@ def build_fetch_headers(attempt=0):
 
 
 def parse_source_line(raw_line):
-    """Очищает строку из sources.txt от кавычек, запятых и комментариев."""
     line = (raw_line or "").strip()
     if not line or line.startswith("#"):
         return ""
@@ -156,7 +156,6 @@ def parse_source_line(raw_line):
             return ""
         return line
 
-    # Если после URL через пробел идёт комментарий/метка (например: "https://...", #tag) — отрезаем
     match = re.match(r'^(https?://[^\s"\'`,;]+)', line)
     if match:
         url = match.group(1).rstrip("\"'`,;)")
@@ -165,9 +164,7 @@ def parse_source_line(raw_line):
 
     if not url:
         return ""
-    # Оставляем пробелы внутри пути только если они явно были в самом URL и не оканчиваются кавычкой
-    url = url.replace(" ", "%20")
-    return url
+    return url.replace(" ", "%20")
 
 
 def load_sources_file(path):
@@ -253,8 +250,6 @@ def download(url, as_client=True):
 
 
 def alternative_urls(url):
-    """Запасные адреса для того же файла. Codeberg часто закрывает обычный raw
-    (403), но отдаёт тот же файл через свой API."""
     parsed = urlsplit(url)
     host = (parsed.hostname or "").lower()
     match = re.match(r"^/([^/]+)/([^/]+)/raw/(?:branch|tag|commit)/([^/]+)/(.+)$", parsed.path)
@@ -320,10 +315,6 @@ def fetch_url(raw_url):
         last_text = last_text or text
     return last_text
 
-
-# ============================================================
-# JSON-КОНФИГИ (xray / sing-box) -> ССЫЛКИ
-# ============================================================
 
 def _first_of(v):
     if isinstance(v, (list, tuple)):
@@ -636,10 +627,6 @@ def json_to_links(raw):
     return links
 
 
-# ============================================================
-# TELEGRAM И ОБЫЧНЫЕ ИСТОЧНИКИ
-# ============================================================
-
 TELEGRAM_HOSTS = ("t.me", "telegram.me", "telegram.dog")
 
 
@@ -914,6 +901,8 @@ def apply_check_result(item, result):
     item["last_checked"] = iso()
     item["google"] = bool(result.get("google"))
     item["telegram"] = bool(result.get("telegram"))
+    item["ru_ok"] = result.get("ru_ok")
+    item["ru_ping"] = result.get("ru_ping")
 
     if result.get("ip"):
         item["ip"] = result["ip"]
@@ -942,27 +931,21 @@ def check_servers(servers):
     checked = 0
     working = []
     removed_dead = 0
+    total = len(servers)
 
-    for index, item in enumerate(servers, start=1):
-        link = item.get("link", "")
-        if not link:
-            continue
+    indexed = [(index, item) for index, item in enumerate(servers, start=1) if item.get("link")]
+    links = [item["link"] for _, item in indexed]
+    results = check_links_parallel(links, max_workers=CHECK_WORKERS)
 
+    for (index, item), result in zip(indexed, results):
         checked += 1
-        print(f"\n[CHECK {index}/{len(servers)}] {item.get('protocol', 'unknown')}")
-
-        try:
-            result = check_link(link)
-        except Exception as error:
-            result = {"working": False, "error": str(error)[:250]}
-
         status = apply_check_result(item, result)
-
         if status == "working":
             working.append(item)
-            print(f"[WORKING] Ping={result.get('ping')}ms | {item.get('server_name')}")
+            print(f"[CHECK {index}/{total}] [WORKING] Ping={result.get('ping')}ms | {item.get('server_name')}")
         else:
-            print("[DEAD] Removing.")
+            err = f" ({result.get('error')})" if result.get("error") else ""
+            print(f"[CHECK {index}/{total}] [DEAD]{err} Removing.")
             removed_dead += 1
 
     return working, checked, removed_dead
