@@ -34,7 +34,7 @@ SERVER_MAX_AGE_HOURS = 48  # сервер старше этого возраст
 MIN_SERVERS = 10  # если свежих меньше, подписку добирают старыми, чтобы она не опустела
 HISTORY_DAYS = 30  # сколько дней помнить, когда сервер впервые появился
 MAX_PING = 1500  # мс; более медленные серверы не попадают в подписку
-VERSION = "8.6"
+VERSION = "8.7"
 
 ALLOWED = (
     "vless://",
@@ -53,11 +53,23 @@ PROTOCOLS = (
     "hysteria2",
 )
 
-HEADERS = {
+BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.9",
 }
+
+CLIENT_HEADERS = {
+    "User-Agent": "v2rayNG/1.9.18 (Android; sing-box)",
+    "Accept": "text/plain, application/octet-stream, */*",
+    "Accept-Language": "en-US,en;q=0.9,ru;q=0.8",
+    "Cache-Control": "no-cache",
+}
+
+GITHUB_RAW_HOSTS = (
+    "raw.githubusercontent.com",
+    "gist.githubusercontent.com",
+)
 
 LINK_PATTERN = re.compile(r'(?i)(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s<>"\'\]\[{}\\]+')
 ENCODED_LINK_PATTERN = re.compile(r'(?i)(?:vless|vmess|trojan|ss|hysteria2|hy2)%3A%2F%2F[^\s<>"\'\]\[{}\\&]+')
@@ -95,7 +107,7 @@ def save_json(path, data):
 
 
 def decode_base64(value):
-    value = value.strip()
+    value = (value or "").strip()
     if not value:
         return ""
     value_padded = value + "=" * (-len(value) % 4)
@@ -122,26 +134,40 @@ def extract_real_target_url(source):
     return source
 
 
-def download(url):
+def is_github_raw_url(url):
+    host = (urlsplit(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in GITHUB_RAW_HOSTS)
+
+
+def download(url, as_client=False):
+    headers = CLIENT_HEADERS if as_client else BROWSER_HEADERS
     session = requests.Session()
     session.trust_env = False
-    for verify in (True, False):
-        for attempt in range(2):
-            try:
-                r = session.get(url, headers=HEADERS, timeout=25,
-                                allow_redirects=True, verify=verify)
-            except requests.exceptions.SSLError:
-                break  # повтор без проверки сертификата
-            except Exception as e:
-                print(f"[SKIP] Failed to fetch {url}: {e}")
-                return ""
-            if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:
-                time.sleep(2)  # временная ошибка сервера: пробуем ещё раз
-                continue
-            if r.status_code != 200:
-                print(f"[SKIP] HTTP {r.status_code} for {url}")
-                return ""
-            return r.content.decode("utf-8", errors="ignore").strip()
+    try:
+        for verify in (True, False):
+            for attempt in range(2):
+                try:
+                    r = session.get(
+                        url,
+                        headers=headers,
+                        timeout=25,
+                        allow_redirects=True,
+                        verify=verify,
+                    )
+                except requests.exceptions.SSLError:
+                    break  # повтор без проверки сертификата
+                except Exception as e:
+                    print(f"[SKIP] Failed to fetch {url}: {e}")
+                    return ""
+                if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:
+                    time.sleep(2)
+                    continue
+                if r.status_code != 200:
+                    print(f"[SKIP] HTTP {r.status_code} for {url}")
+                    return ""
+                return r.content.decode("utf-8", errors="ignore").strip()
+    finally:
+        session.close()
     return ""
 
 
@@ -161,25 +187,36 @@ def fetch_url(raw_url):
     raw_url = raw_url.strip().replace(" ", "%20")
     inner = extract_real_target_url(raw_url).strip().replace(" ", "%20")
 
-    # сначала исходная ссылка (посредник), потом вложенная
     targets = [raw_url]
     if inner != raw_url:
         targets.append(inner)
 
     candidates = []
     for target in targets:
-        candidates.append(target)
-        if target.startswith("http://"):
-            candidates.append("https://" + target[len("http://"):])
-        elif target.startswith("https://"):
-            candidates.append("http://" + target[len("https://"):])
+        if is_github_raw_url(target):
+            # Для raw.githubusercontent.com ходим напрямую как клиент (сначала HTTPS)
+            if target.startswith("http://"):
+                candidates.append(("https://" + target[len("http://"):], True))
+            candidates.append((target, True))
+            continue
 
-    for target in targets:
-        candidates.extend(alternative_urls(target))
+        candidates.append((target, False))
+        if target.startswith("http://"):
+            candidates.append(("https://" + target[len("http://"):], False))
+        elif target.startswith("https://"):
+            candidates.append(("http://" + target[len("https://"):], False))
+        for alt in alternative_urls(target):
+            candidates.append((alt, False))
 
     last_text = ""
-    for url in candidates:
-        text = download(url)
+    seen = set()
+    for url, as_client in candidates:
+        key = (url, as_client)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        text = download(url, as_client=as_client)
         if not text:
             continue
         if extract_links(text):
@@ -235,7 +272,7 @@ def fetch_telegram_channel(channel):
                 break
         if "tgme_widget_message" not in text:
             if not pages:
-                return text  # пусть диагностика покажет, что пришло
+                return text
             break
         pages.append(text)
         ids = [int(i) for i in re.findall(r'data-post="[^/"]+/(\d+)"', text)]
@@ -346,7 +383,7 @@ def config_id(link):
 
 
 def empty_database():
-    return {"version": VERSION, "updated": None, "servers": [], "channels": {}}
+    return {"version": VERSION, "updated": None, "servers": [], "channels": {}, "history": {}}
 
 
 def load_database():
@@ -356,6 +393,7 @@ def load_database():
         data = json.loads(DATABASE_FILE.read_text(encoding="utf-8"))
         data.setdefault("servers", [])
         data.setdefault("channels", {})
+        data.setdefault("history", {})
         data["version"] = VERSION
         return data
     except Exception:
@@ -383,21 +421,17 @@ def collect_sources(sources, database):
         channel_slug = telegram_channel(source)
         if channel_slug:
             stored_last_id = channels_state.get(channel_slug, {}).get("last_message_id", 0)
-
-            # Каждый раз читаем ВСЕ посты со страниц, а не только новые:
-            # так ключи не теряются, если сервер был удалён из базы,
-            # а в базе дубликаты всё равно отсеиваются по id.
             links = extract_links(content)
             post_ids = [int(i) for i in re.findall(r'data-post="[^/"]+/(\d+)"', content)]
             channels_state[channel_slug] = {
                 "last_message_id": max([stored_last_id] + post_ids),
-                "last_checked": iso()
+                "last_checked": iso(),
             }
             print(f"[TG] Channel: {channel_slug} | Found links: {len(links)}")
             report_telegram_page(content)
         else:
             links = extract_links(content)
-            if not links and source.startswith(("http://", "https://")):
+            if not links and source.startswith(("http://", "https://")) and not is_github_raw_url(source):
                 links = follow_links(content, source)
             print(f"[FOUND] {len(links)} configurations")
             if not links:
@@ -447,7 +481,7 @@ def update_discovered(servers, discovered, history):
                 "status": "untested",
                 "ip": None,
                 "country": None,
-                "country_code": None
+                "country_code": None,
             }
             servers.append(item)
             existing[identifier] = item
@@ -535,7 +569,6 @@ def cleanup_servers(servers):
         last_success = parse_date(item.get("last_success"))
         last_seen = parse_date(item.get("last_seen") or item.get("last_success"))
 
-        # удаляем: нерабочие, давно не проверенные и пропавшие из источников
         if status != "working" or last_success < cutoff_12h or last_seen < cutoff_seen:
             expired += 1
             continue
@@ -570,7 +603,6 @@ def write_results(exportable):
     for protocol, links in groups.items():
         atomic_write(RESULTS_DIR / f"{protocol}.txt", "\n".join(links))
 
-    # удаляем файлы, оставшиеся от старых версий парсера
     keep = {f"{protocol}.txt" for protocol in PROTOCOLS}
     for stale in RESULTS_DIR.glob("*.txt"):
         if stale.name not in keep:
@@ -599,7 +631,7 @@ def main():
 
     database = load_database()
     servers = database["servers"]
-    history = database.setdefault("history", {})
+    history = database["history"]
 
     servers, expired = cleanup_servers(servers)
     discovered, source_errors = collect_sources(sources, database)
@@ -609,23 +641,32 @@ def main():
     print(f"\n[INFO] Checking {len(servers)} current configurations...")
     working_servers, checked, removed_dead = check_servers(servers)
 
-    unique_working = {item["id"]: item for item in working_servers}
-    working_servers = [x for x in unique_working.values() if (x.get("ping") or 99999) <= MAX_PING]
-    working_servers.sort(key=lambda x: x.get("ping") or 99999)
+    unique_working = {}
+    for item in working_servers:
+        if item.get("id") and item["id"] not in unique_working:
+            unique_working[item["id"]] = item
 
-    # свежие серверы идут в подписку в первую очередь, старые (старше
-    # SERVER_MAX_AGE_HOURS) только если свежих слишком мало
-    fresh = [x for x in working_servers if is_fresh(x)]
-    old = [x for x in working_servers if not is_fresh(x)]
-    exportable = fresh[:MAX_SERVERS]
+    filtered_working = [
+        x for x in unique_working.values() if (x.get("ping") or 99999) <= MAX_PING
+    ]
+    filtered_working.sort(key=lambda x: x.get("ping") or 99999)
+
+    fresh = [x for x in filtered_working if is_fresh(x)]
+    old = [x for x in filtered_working if not is_fresh(x)]
+
+    fresh_taken = fresh[:MAX_SERVERS]
+    exportable = list(fresh_taken)
+    old_taken = []
     if len(exportable) < MIN_SERVERS:
-        filler = old[:MIN_SERVERS - len(exportable)]
-        exportable += filler
-        print(f"[OLD] Fresh servers: {len(fresh)}. Added {len(filler)} old to reach minimum {MIN_SERVERS}.")
-    print(f"[INFO] Working: {len(working_servers)} | fresh: {len(fresh)} | old skipped: {len(old) - (len(exportable) - len(fresh[:MAX_SERVERS]))}")
+        old_taken = old[: MIN_SERVERS - len(exportable)]
+        exportable += old_taken
+        print(f"[OLD] Fresh servers: {len(fresh)}. Added {len(old_taken)} old to reach minimum {MIN_SERVERS}.")
+
+    old_skipped = max(0, len(old) - len(old_taken))
+    print(f"[INFO] Working: {len(filtered_working)} | fresh: {len(fresh)} | old skipped: {old_skipped}")
     exportable.sort(key=lambda x: x.get("ping") or 99999)
 
-    database["servers"] = exportable  # в базе остаются только рабочие из подписки
+    database["servers"] = exportable
     save_database(database)
     write_results(exportable)
 
@@ -638,12 +679,12 @@ def main():
         "new": new_count,
         "expired": expired,
         "checked": checked,
-        "working": len(working_servers),
+        "working": len(filtered_working),
         "fresh": len(fresh),
         "old": len(old),
         "subscription": len(exportable),
         "removed_dead": removed_dead,
-        "duration_seconds": round(time.time() - started, 2)
+        "duration_seconds": round(time.time() - started, 2),
     }
     save_json(STATS_FILE, stats)
     print("\n[OK] Parser finished successfully.")
