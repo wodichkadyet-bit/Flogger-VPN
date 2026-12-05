@@ -4,7 +4,9 @@ import re
 import socket
 import subprocess
 import tempfile
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, unquote, quote
 
@@ -12,10 +14,10 @@ import requests
 
 
 # ==================================================
-# FLOGGER VPN CHECKER (Strict Validation & Clean Names v8.5)
+# FLOGGER VPN CHECKER (Parallel x10 + RU check-host v8.7)
 # ==================================================
 
-VERSION = "8.5"
+VERSION = "8.7"
 
 TEST_URLS = {
     "google": ("https://www.gstatic.com/generate_204", (204,)),
@@ -23,7 +25,8 @@ TEST_URLS = {
     "youtube": ("https://www.youtube.com/generate_204", (204,)),
 }
 
-REQUIRED_SITES = ("google", "telegram")
+# Базовая проверка через туннель: нужен Google (gstatic)
+REQUIRED_SITES = ("google",)
 
 IP_SERVICES = (
     "http://ip-api.com/json/?fields=status,message,country,countryCode,query",
@@ -36,7 +39,27 @@ RETRIES = 2
 RETRY_DELAY = 1
 STABILITY_CHECKS = 2
 
+WORKERS = 10
 SING_BOX = "sing-box"
+
+# Проверка доступности сервера с российских узлов через check-host.net:
+# - Google = ДА, Россия = ДА -> допускается
+# - Google = ДА, Россия = НЕТ -> не пропускаем (меньше нерабочей в РФ помойки)
+# - Google = НЕТ -> отбрасывается
+RU_CHECK_ENABLED = True
+STRICT_RU_PASS = True  # True: если Россия говорит НЕТ — не берём; False: пропускать как запас
+CHECK_HOST_API = "https://check-host.net"
+RU_NODES_LIMIT = 4
+RU_MIN_OK = 2
+RU_POLL_INTERVAL = 1.0
+RU_WAIT_SECONDS = 10.0
+RU_MAX_TCP_MS = 1200  # 0 = не ограничивать RU TCP-пинг
+
+_RU_LOCK = threading.Lock()
+_RU_CACHE = {}  # "host:port" -> (passed_bool_or_None, ru_ping_ms_or_None)
+_RU_NODES = None
+_RU_FAILS = 0
+_RU_DISABLED = False
 
 COUNTRIES = {
     "DE": ("🇩🇪", "Германия"),
@@ -385,6 +408,143 @@ def parse_link(link):
     raise ValueError(f"Unsupported protocol: {scheme}")
 
 
+# ---------- проверка через российские узлы check-host.net ----------
+
+def _get_ru_nodes():
+    global _RU_NODES, _RU_FAILS, _RU_DISABLED
+    with _RU_LOCK:
+        if _RU_DISABLED:
+            return []
+        if _RU_NODES is not None:
+            return _RU_NODES
+    try:
+        r = requests.get(
+            f"{CHECK_HOST_API}/nodes/hosts",
+            headers={"Accept": "application/json"},
+            timeout=10,
+        )
+        if r.status_code == 200:
+            nodes = (r.json() or {}).get("nodes") or {}
+            ru = sorted(n for n in nodes if str(n).lower().startswith("ru"))[:RU_NODES_LIMIT]
+            with _RU_LOCK:
+                _RU_NODES = ru
+                _RU_FAILS = 0
+            return ru
+    except Exception:
+        pass
+    with _RU_LOCK:
+        _RU_FAILS += 1
+        if _RU_FAILS >= 5:
+            _RU_DISABLED = True
+        _RU_NODES = []
+    return []
+
+
+def check_ru_tcp(host, port):
+    """Возвращает (ok_bool_or_None, avg_ru_ping_ms_or_None) через check-host.net."""
+    if not RU_CHECK_ENABLED:
+        return None, None
+    hostport = f"[{host}]:{port}" if ":" in str(host) else f"{host}:{port}"
+    with _RU_LOCK:
+        if _RU_DISABLED:
+            return None, None
+        if hostport in _RU_CACHE:
+            return _RU_CACHE[hostport]
+
+    nodes = _get_ru_nodes()
+    if not nodes:
+        return None, None
+
+    params = [("host", hostport)] + [("node", n) for n in nodes]
+    rid = None
+    for attempt in range(2):
+        try:
+            r = requests.get(
+                f"{CHECK_HOST_API}/check-tcp",
+                params=params,
+                headers={"Accept": "application/json"},
+                timeout=12,
+            )
+            if r.status_code == 429:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            if r.status_code == 200:
+                rid = (r.json() or {}).get("request_id")
+                if rid:
+                    break
+        except Exception:
+            time.sleep(1.0)
+
+    if not rid:
+        with _RU_LOCK:
+            global _RU_FAILS, _RU_DISABLED
+            _RU_FAILS += 1
+            if _RU_FAILS >= 6:
+                _RU_DISABLED = True
+        return None, None
+
+    deadline = time.time() + RU_WAIT_SECONDS
+    time.sleep(1.2)
+    last_res = {}
+    while time.time() < deadline:
+        try:
+            rr = requests.get(
+                f"{CHECK_HOST_API}/check-result/{rid}",
+                headers={"Accept": "application/json"},
+                timeout=10,
+            )
+            if rr.status_code == 200:
+                last_res = rr.json() or {}
+        except Exception:
+            pass
+
+        pings = []
+        answered = 0
+        for _node, val in last_res.items():
+            if val is None:
+                continue
+            answered += 1
+            try:
+                item = val[0]
+                if isinstance(item, dict) and "time" in item and "error" not in item:
+                    pings.append(float(item["time"]) * 1000.0)
+            except Exception:
+                continue
+
+        if len(pings) >= RU_MIN_OK:
+            avg_ms = sum(pings) / len(pings)
+            passed = True if not RU_MAX_TCP_MS else (avg_ms <= RU_MAX_TCP_MS)
+            with _RU_LOCK:
+                _RU_FAILS = 0
+                _RU_CACHE[hostport] = (passed, round(avg_ms, 1))
+            return passed, round(avg_ms, 1)
+
+        pending = max(0, len(nodes) - answered)
+        if answered > 0 and len(pings) + pending < RU_MIN_OK:
+            with _RU_LOCK:
+                _RU_FAILS = 0
+                _RU_CACHE[hostport] = (False, None)
+            return False, None
+
+        if pending == 0 and answered > 0:
+            passed = len(pings) >= min(RU_MIN_OK, answered)
+            avg_ms = (sum(pings) / len(pings)) if pings else None
+            if passed and RU_MAX_TCP_MS and avg_ms is not None and avg_ms > RU_MAX_TCP_MS:
+                passed = False
+            with _RU_LOCK:
+                _RU_FAILS = 0
+                _RU_CACHE[hostport] = (passed, round(avg_ms, 1) if avg_ms is not None else None)
+            return passed, (round(avg_ms, 1) if avg_ms is not None else None)
+
+        time.sleep(RU_POLL_INTERVAL)
+
+    with _RU_LOCK:
+        _RU_CACHE[hostport] = (None, None)
+    return None, None
+
+
+# ---------- sing-box и проверки ----------
+
 def get_free_port():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))
@@ -506,6 +666,8 @@ def check_link(link):
         "protocol": None,
         "host": None,
         "port": None,
+        "ru_ok": None,
+        "ru_ping": None,
         "error": None,
     }
     process = None
@@ -569,7 +731,23 @@ def check_link(link):
                 results["sites"] = sites
                 results["google"] = sites.get("google", False)
                 results["telegram"] = sites.get("telegram", False)
-                results["working"] = all(sites.get(name) for name in REQUIRED_SITES)
+                google_ok = all(sites.get(name) for name in REQUIRED_SITES)
+
+                ru_ok = None
+                ru_ping = None
+                if google_ok and RU_CHECK_ENABLED and outbound["type"] != "hysteria2":
+                    ru_ok, ru_ping = check_ru_tcp(outbound["server"], outbound["server_port"])
+                results["ru_ok"] = ru_ok
+                results["ru_ping"] = ru_ping
+
+                if not google_ok:
+                    results["working"] = False
+                    results["error"] = "Google check failed"
+                elif STRICT_RU_PASS and ru_ok is False:
+                    results["working"] = False
+                    results["error"] = "Unreachable from RU nodes (check-host)"
+                else:
+                    results["working"] = True
 
                 if results["working"]:
                     results.update(check_ip(proxy))
@@ -588,3 +766,18 @@ def check_link(link):
         session.close()
 
     return results
+
+
+def check_links_parallel(links, max_workers=WORKERS):
+    """Проверяет список ссылок параллельно в max_workers потоков (по умолчанию 10)."""
+    items = list(links)
+    out = [None] * len(items)
+    with ThreadPoolExecutor(max_workers=max(1, int(max_workers))) as pool:
+        futures = {pool.submit(check_link, link): idx for idx, link in enumerate(items)}
+        for fut in as_completed(futures):
+            idx = futures[fut]
+            try:
+                out[idx] = fut.result()
+            except Exception as error:
+                out[idx] = {"working": False, "link": items[idx], "error": str(error)[:250]}
+    return out
