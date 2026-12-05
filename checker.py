@@ -4,7 +4,6 @@ import re
 import socket
 import subprocess
 import tempfile
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -13,44 +12,25 @@ from urllib.parse import urlsplit, parse_qs, unquote, quote
 import requests
 
 
-VERSION = "8.9"
+VERSION = "9.0"
 
-TEST_URLS = {
-    "google": ("https://www.gstatic.com/generate_204", (204,)),
-    "telegram": ("https://web.telegram.org/", (200, 301, 302, 307, 308)),
-    "youtube": ("https://www.youtube.com/generate_204", (204,)),
-}
-
-REQUIRED_SITES = ("google",)
+TEST_URL = "https://www.gstatic.com/generate_204"
+TEST_STATUSES = (204,)
 
 IP_SERVICES = (
     "http://ip-api.com/json/?fields=status,message,country,countryCode,query",
     "https://ipwho.is/",
 )
 
-TIMEOUT = 10
-START_TIMEOUT = 6
-RETRIES = 2
-RETRY_DELAY = 1
-STABILITY_CHECKS = 2
+# Бюджет времени на один сервер: до ~5 сек старт/система + до 5 сек сама проверка
+START_TIMEOUT = 4.0
+PROXY_TIMEOUT = 5.0
+IP_TIMEOUT = 3.0
+RETRIES = 1
+RETRY_DELAY = 0.0
 
 WORKERS = 10
 SING_BOX = "sing-box"
-
-RU_CHECK_ENABLED = True
-STRICT_RU_PASS = True
-CHECK_HOST_API = "https://check-host.net"
-RU_NODES_LIMIT = 4
-RU_MIN_OK = 2
-RU_POLL_INTERVAL = 1.0
-RU_WAIT_SECONDS = 10.0
-RU_MAX_TCP_MS = 1200
-
-_RU_LOCK = threading.Lock()
-_RU_CACHE = {}
-_RU_NODES = None
-_RU_FAILS = 0
-_RU_DISABLED = False
 
 COUNTRIES = {
     "DE": ("🇩🇪", "Германия"),
@@ -399,154 +379,21 @@ def parse_link(link):
     raise ValueError(f"Unsupported protocol: {scheme}")
 
 
-def _get_ru_nodes():
-    global _RU_NODES, _RU_FAILS, _RU_DISABLED
-    with _RU_LOCK:
-        if _RU_DISABLED:
-            return []
-        if _RU_NODES is not None:
-            return _RU_NODES
-    try:
-        r = requests.get(
-            f"{CHECK_HOST_API}/nodes/hosts",
-            headers={"Accept": "application/json"},
-            timeout=10,
-        )
-        if r.status_code == 200:
-            nodes = (r.json() or {}).get("nodes") or {}
-            ru = sorted(n for n in nodes if str(n).lower().startswith("ru"))[:RU_NODES_LIMIT]
-            with _RU_LOCK:
-                _RU_NODES = ru
-                _RU_FAILS = 0
-            return ru
-    except Exception:
-        pass
-    with _RU_LOCK:
-        _RU_FAILS += 1
-        if _RU_FAILS >= 5:
-            _RU_DISABLED = True
-        _RU_NODES = []
-    return []
-
-
-def check_ru_tcp(host, port):
-    global _RU_FAILS, _RU_DISABLED
-    if not RU_CHECK_ENABLED:
-        return None, None
-    hostport = f"[{host}]:{port}" if ":" in str(host) else f"{host}:{port}"
-    with _RU_LOCK:
-        if _RU_DISABLED:
-            return None, None
-        if hostport in _RU_CACHE:
-            return _RU_CACHE[hostport]
-
-    nodes = _get_ru_nodes()
-    if not nodes:
-        return None, None
-
-    params = [("host", hostport)] + [("node", n) for n in nodes]
-    rid = None
-    for attempt in range(2):
-        try:
-            r = requests.get(
-                f"{CHECK_HOST_API}/check-tcp",
-                params=params,
-                headers={"Accept": "application/json"},
-                timeout=12,
-            )
-            if r.status_code == 429:
-                time.sleep(2.5 * (attempt + 1))
-                continue
-            if r.status_code == 200:
-                rid = (r.json() or {}).get("request_id")
-                if rid:
-                    break
-        except Exception:
-            time.sleep(1.0)
-
-    if not rid:
-        with _RU_LOCK:
-            _RU_FAILS += 1
-            if _RU_FAILS >= 6:
-                _RU_DISABLED = True
-        return None, None
-
-    deadline = time.time() + RU_WAIT_SECONDS
-    time.sleep(1.2)
-    last_res = {}
-    while time.time() < deadline:
-        try:
-            rr = requests.get(
-                f"{CHECK_HOST_API}/check-result/{rid}",
-                headers={"Accept": "application/json"},
-                timeout=10,
-            )
-            if rr.status_code == 200:
-                last_res = rr.json() or {}
-        except Exception:
-            pass
-
-        pings = []
-        answered = 0
-        for _node, val in last_res.items():
-            if val is None:
-                continue
-            answered += 1
-            try:
-                item = val[0]
-                if isinstance(item, dict) and "time" in item and "error" not in item:
-                    pings.append(float(item["time"]) * 1000.0)
-            except Exception:
-                continue
-
-        if len(pings) >= RU_MIN_OK:
-            avg_ms = sum(pings) / len(pings)
-            passed = True if not RU_MAX_TCP_MS else (avg_ms <= RU_MAX_TCP_MS)
-            with _RU_LOCK:
-                _RU_FAILS = 0
-                _RU_CACHE[hostport] = (passed, round(avg_ms, 1))
-            return passed, round(avg_ms, 1)
-
-        pending = max(0, len(nodes) - answered)
-        if answered > 0 and len(pings) + pending < RU_MIN_OK:
-            with _RU_LOCK:
-                _RU_FAILS = 0
-                _RU_CACHE[hostport] = (False, None)
-            return False, None
-
-        if pending == 0 and answered > 0:
-            passed = len(pings) >= min(RU_MIN_OK, answered)
-            avg_ms = (sum(pings) / len(pings)) if pings else None
-            if passed and RU_MAX_TCP_MS and avg_ms is not None and avg_ms > RU_MAX_TCP_MS:
-                passed = False
-            with _RU_LOCK:
-                _RU_FAILS = 0
-                _RU_CACHE[hostport] = (passed, round(avg_ms, 1) if avg_ms is not None else None)
-            return passed, (round(avg_ms, 1) if avg_ms is not None else None)
-
-        time.sleep(RU_POLL_INTERVAL)
-
-    with _RU_LOCK:
-        _RU_CACHE[hostport] = (None, None)
-    return None, None
-
-
 def get_free_port():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))
         return sock.getsockname()[1]
 
 
-def wait_for_port(port, process):
-    deadline = time.time() + START_TIMEOUT
-    while time.time() < deadline:
+def wait_for_port(port, process, deadline_ts):
+    while time.time() < deadline_ts:
         if process.poll() is not None:
             return False
         try:
-            with socket.create_connection(("127.0.0.1", port), timeout=0.3):
+            with socket.create_connection(("127.0.0.1", port), timeout=0.2):
                 return True
         except OSError:
-            time.sleep(0.15)
+            time.sleep(0.08)
     return False
 
 
@@ -555,7 +402,7 @@ def stop_process(process):
         return
     process.terminate()
     try:
-        process.wait(timeout=3)
+        process.wait(timeout=1.5)
     except subprocess.TimeoutExpired:
         process.kill()
         process.wait()
@@ -576,7 +423,7 @@ def check_ip(proxy):
     try:
         for url in IP_SERVICES:
             try:
-                response = session.get(url, proxies={"http": proxy, "https": proxy}, timeout=TIMEOUT)
+                response = session.get(url, proxies={"http": proxy, "https": proxy}, timeout=IP_TIMEOUT)
                 parsed = parse_ip_data(response.json())
             except Exception:
                 continue
@@ -615,29 +462,29 @@ def rename_link(link, name):
     return f"{base_link}#{quote(name)}"
 
 
-def test_endpoint(session, url, proxies, ok_statuses=(204,), retries=None):
-    attempts = RETRIES if retries is None else retries
-    for attempt in range(attempts):
+def test_proxy_get(session, proxies, timeout_sec):
+    for attempt in range(RETRIES):
         try:
             start_time = time.time()
             response = session.get(
-                url,
+                TEST_URL,
                 proxies=proxies,
                 headers={"Connection": "close"},
-                timeout=TIMEOUT,
+                timeout=max(0.5, float(timeout_sec)),
                 allow_redirects=False,
             )
             ping_ms = int((time.time() - start_time) * 1000)
-            if response.status_code in ok_statuses:
+            if response.status_code in TEST_STATUSES:
                 return True, ping_ms
         except requests.RequestException:
             pass
-        if attempt + 1 < attempts:
+        if attempt + 1 < RETRIES and RETRY_DELAY > 0:
             time.sleep(RETRY_DELAY)
     return False, None
 
 
 def check_link(link):
+    t0 = time.time()
     results = {
         "working": False,
         "google": False,
@@ -652,8 +499,6 @@ def check_link(link):
         "protocol": None,
         "host": None,
         "port": None,
-        "ru_ok": None,
-        "ru_ping": None,
         "error": None,
     }
     process = None
@@ -667,7 +512,6 @@ def check_link(link):
         results["port"] = outbound["server_port"]
 
         port = get_free_port()
-
         config = {
             "log": {"level": "error"},
             "inbounds": [{"type": "mixed", "tag": "local-in", "listen": "127.0.0.1", "listen_port": port}],
@@ -689,60 +533,27 @@ def check_link(link):
                 raise RuntimeError("sing-box not found (check SING_BOX path)")
 
             try:
-                if not wait_for_port(port, process):
-                    raise RuntimeError("sing-box did not start")
+                start_deadline = min(t0 + START_TIMEOUT, time.time() + START_TIMEOUT)
+                if not wait_for_port(port, process, start_deadline):
+                    raise RuntimeError("sing-box did not start within 4s")
 
                 proxy = f"http://127.0.0.1:{port}"
                 proxies = {"http": proxy, "https": proxy}
 
-                sites = {}
-                url, statuses = TEST_URLS["google"]
-                ok, ping = test_endpoint(session, url, proxies, statuses)
+                # Сама проверка через прокси — до PROXY_TIMEOUT (5 сек)
+                ok, ping = test_proxy_get(session, proxies, PROXY_TIMEOUT)
                 results["ping"] = ping
+                results["google"] = ok
+                results["sites"] = {"google": ok}
+                results["working"] = ok
 
                 if ok:
-                    for _ in range(STABILITY_CHECKS):
-                        time.sleep(1)
-                        again, _ping = test_endpoint(session, url, proxies, statuses, retries=1)
-                        if not again:
-                            ok = False
-                            break
-                sites["google"] = ok
-
-                if ok:
-                    for name, (url, statuses) in TEST_URLS.items():
-                        if name != "google":
-                            sites[name], _ = test_endpoint(session, url, proxies, statuses)
-
-                results["sites"] = sites
-                results["google"] = sites.get("google", False)
-                results["telegram"] = sites.get("telegram", False)
-                google_ok = all(sites.get(name) for name in REQUIRED_SITES)
-
-                ru_ok = None
-                ru_ping = None
-                if google_ok and RU_CHECK_ENABLED and outbound["type"] != "hysteria2":
-                    ru_ok, ru_ping = check_ru_tcp(outbound["server"], outbound["server_port"])
-                results["ru_ok"] = ru_ok
-                results["ru_ping"] = ru_ping
-
-                if not google_ok:
-                    results["working"] = False
-                    results["error"] = "Google check failed"
-                elif STRICT_RU_PASS and ru_ok is False:
-                    results["working"] = False
-                    results["error"] = "Unreachable from RU nodes (check-host)"
-                else:
-                    results["working"] = True
-
-                if results["working"]:
                     results.update(check_ip(proxy))
-
-                results["server_name"] = make_server_name(
-                    outbound, results.get("country_code"), results.get("country")
-                )
-                if results.get("country_code"):
-                    results["link"] = rename_link(link, results["server_name"])
+                    results["server_name"] = make_server_name(
+                        outbound, results.get("country_code"), results.get("country")
+                    )
+                    if results.get("country_code"):
+                        results["link"] = rename_link(link, results["server_name"])
             finally:
                 stop_process(process)
     except Exception as error:
