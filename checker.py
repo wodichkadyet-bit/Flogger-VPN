@@ -12,23 +12,19 @@ import requests
 
 
 # ==================================================
-# FLOGGER VPN CHECKER (Strict Validation & Clean Names v8.2)
+# FLOGGER VPN CHECKER (Strict Validation & Clean Names v8.5)
 # ==================================================
 
-VERSION = "8.4"
+VERSION = "8.5"
 
-# имя: (адрес, допустимые коды ответа)
 TEST_URLS = {
     "google": ("https://www.gstatic.com/generate_204", (204,)),
     "telegram": ("https://web.telegram.org/", (200, 301, 302, 307, 308)),
     "youtube": ("https://www.youtube.com/generate_204", (204,)),
 }
 
-# Сервер считается рабочим, только если проходят ВСЕ эти сайты.
-# Хочешь мягче — убери "telegram" из списка.
 REQUIRED_SITES = ("google", "telegram")
 
-# Сервисы определения страны (если первый не ответил, берётся второй)
 IP_SERVICES = (
     "http://ip-api.com/json/?fields=status,message,country,countryCode,query",
     "https://ipwho.is/",
@@ -38,14 +34,10 @@ TIMEOUT = 10
 START_TIMEOUT = 6
 RETRIES = 2
 RETRY_DELAY = 1
-
-# Сколько ДОПОЛНИТЕЛЬНЫХ подтверждений нужно после первого успешного запроса.
-# Каждое — новое соединение через сервер. Не прошёл хоть один — сервер удаляется.
 STABILITY_CHECKS = 2
 
 SING_BOX = "sing-box"
 
-# Русские названия стран. Для остальных стран флаг строится автоматически
 COUNTRIES = {
     "DE": ("🇩🇪", "Германия"),
     "RU": ("🇷🇺", "Россия"),
@@ -103,8 +95,6 @@ COUNTRIES = {
 }
 
 
-# ---------- вспомогательные функции ----------
-
 def decode_b64(value):
     value = (value or "").strip()
     value += "=" * (-len(value) % 4)
@@ -118,7 +108,6 @@ def decode_b64(value):
 
 
 def first(params, *keys, default=""):
-    """Первое непустое значение параметра из нескольких возможных ключей"""
     for key in keys:
         values = params.get(key)
         if values and values[0]:
@@ -152,8 +141,6 @@ def country_label(code, api_name=None):
     return None
 
 
-# ---------- TLS / транспорт ----------
-
 def tls_config(params, default_server_name=""):
     security = first(params, "security").lower()
     if security not in ("tls", "reality"):
@@ -180,9 +167,8 @@ def tls_config(params, default_server_name=""):
         tls["reality"] = {
             "enabled": True,
             "public_key": public_key,
-            "short_id": first(params, "sid", "shortId")
+            "short_id": first(params, "sid", "shortId"),
         }
-        # для Reality uTLS обязателен
         fingerprint = fingerprint or "chrome"
 
     if fingerprint:
@@ -224,12 +210,8 @@ def transport_config(params):
     if kind == "quic":
         return {"transport": {"type": "quic"}}
 
-    # xhttp / splithttp / kcp и прочее sing-box не поддерживает.
-    # Раньше такие конфиги молча превращались в TCP и не работали.
     raise ValueError(f"Unsupported transport: {kind}")
 
-
-# ---------- парсеры ссылок ----------
 
 def parse_vmess(link):
     raw = link[len("vmess://"):].split("#", 1)[0].strip()
@@ -254,7 +236,7 @@ def parse_vmess(link):
         "host": [data.get("host") or ""],
         "fp": [data.get("fp") or ""],
         "alpn": [data.get("alpn") or ""],
-        "serviceName": [data.get("path") or ""]
+        "serviceName": [data.get("path") or ""],
     }
 
     outbound = {
@@ -264,7 +246,7 @@ def parse_vmess(link):
         "server_port": port,
         "uuid": uuid,
         "security": data.get("scy") or "auto",
-        "alter_id": int(data.get("aid") or 0)
+        "alter_id": int(data.get("aid") or 0),
     }
     outbound.update(tls_config(params, host))
     outbound.update(transport_config(params))
@@ -310,7 +292,7 @@ def parse_ss(link):
         "server": host,
         "server_port": port,
         "method": method,
-        "password": password
+        "password": password,
     }
 
 
@@ -337,7 +319,6 @@ def parse_link(link):
     if scheme == "vless":
         if not username:
             raise ValueError("VLESS without UUID")
-        # VLESS encryption (post-quantum) sing-box не поддерживает
         if first(params, "encryption", default="none").lower() != "none":
             raise ValueError("VLESS encryption is not supported")
         outbound = {
@@ -345,7 +326,7 @@ def parse_link(link):
             "tag": "proxy",
             "server": host,
             "server_port": port,
-            "uuid": username
+            "uuid": username,
         }
         flow = first(params, "flow")
         if flow:
@@ -359,14 +340,14 @@ def parse_link(link):
         if not secret:
             raise ValueError("Trojan without password")
         tls_params = dict(params)
-        if first(params, "security").lower() != "reality":
+        if not first(params, "security"):
             tls_params["security"] = ["tls"]
         outbound = {
             "type": "trojan",
             "tag": "proxy",
             "server": host,
             "server_port": port,
-            "password": secret
+            "password": secret,
         }
         outbound.update(tls_config(tls_params, host))
         outbound.update(transport_config(params))
@@ -389,7 +370,7 @@ def parse_link(link):
             "server": host,
             "server_port": port,
             "password": secret,
-            "tls": tls
+            "tls": tls,
         }
         obfs = first(params, "obfs").lower()
         if obfs:
@@ -397,14 +378,12 @@ def parse_link(link):
                 raise ValueError(f"Unsupported obfs: {obfs}")
             outbound["obfs"] = {
                 "type": "salamander",
-                "password": first(params, "obfs-password", "obfs_password")
+                "password": first(params, "obfs-password", "obfs_password"),
             }
         return outbound
 
     raise ValueError(f"Unsupported protocol: {scheme}")
 
-
-# ---------- sing-box и проверки ----------
 
 def get_free_port():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
@@ -426,7 +405,6 @@ def wait_for_port(port, process):
 
 
 def stop_process(process):
-    """Корректно останавливает sing-box, при необходимости убивает"""
     if not process or process.poll() is not None:
         return
     process.terminate()
@@ -438,10 +416,9 @@ def stop_process(process):
 
 
 def parse_ip_data(data):
-    """Приводит ответы разных сервисов к одному виду: (ip, страна, код)"""
-    if data.get("status") == "success":  # ip-api.com
+    if data.get("status") == "success":
         return data.get("query"), data.get("country"), data.get("countryCode")
-    if data.get("success") is True:  # ipwho.is
+    if data.get("success") is True:
         return data.get("ip"), data.get("country"), data.get("country_code")
     return None
 
@@ -479,9 +456,7 @@ def make_server_name(outbound, country_code=None, country_name=None):
 
 
 def rename_link(link, name):
-    """Заменяет старое имя в ссылке на чистое"""
     if link.lower().startswith("vmess://"):
-        # у vmess имя хранится внутри base64-JSON (поле ps)
         try:
             raw = link[len("vmess://"):].split("#", 1)[0]
             data = json.loads(decode_b64(raw))
@@ -495,16 +470,16 @@ def rename_link(link, name):
 
 
 def test_endpoint(session, url, proxies, ok_statuses=(204,), retries=None):
-    attempts = retries or RETRIES
+    attempts = RETRIES if retries is None else retries
     for attempt in range(attempts):
         try:
             start_time = time.time()
             response = session.get(
                 url,
                 proxies=proxies,
-                headers={"Connection": "close"},  # новое соединение каждый раз
+                headers={"Connection": "close"},
                 timeout=TIMEOUT,
-                allow_redirects=False
+                allow_redirects=False,
             )
             ping_ms = int((time.time() - start_time) * 1000)
             if response.status_code in ok_statuses:
@@ -531,7 +506,7 @@ def check_link(link):
         "protocol": None,
         "host": None,
         "port": None,
-        "error": None
+        "error": None,
     }
     process = None
     session = requests.Session()
@@ -545,13 +520,11 @@ def check_link(link):
 
         port = get_free_port()
 
-        # Блок "dns" убран: старый формат устарел и ломает запуск
-        # в новых версиях sing-box. Достаточно системного DNS.
         config = {
             "log": {"level": "error"},
             "inbounds": [{"type": "mixed", "tag": "local-in", "listen": "127.0.0.1", "listen_port": port}],
             "outbounds": [outbound, {"type": "direct", "tag": "direct"}],
-            "route": {"final": "proxy"}
+            "route": {"final": "proxy"},
         }
 
         with tempfile.TemporaryDirectory() as directory:
@@ -561,7 +534,8 @@ def check_link(link):
             try:
                 process = subprocess.Popen(
                     [SING_BOX, "run", "-c", str(config_path)],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
                 )
             except FileNotFoundError:
                 raise RuntimeError("sing-box not found (check SING_BOX path)")
@@ -578,7 +552,6 @@ def check_link(link):
                 ok, ping = test_endpoint(session, url, proxies, statuses)
                 results["ping"] = ping
 
-                # подтверждение стабильности: серия повторных запросов без повторов
                 if ok:
                     for _ in range(STABILITY_CHECKS):
                         time.sleep(1)
@@ -588,7 +561,6 @@ def check_link(link):
                             break
                 sites["google"] = ok
 
-                # остальные сайты проверяем, только если базовый интернет есть
                 if ok:
                     for name, (url, statuses) in TEST_URLS.items():
                         if name != "google":
@@ -605,7 +577,6 @@ def check_link(link):
                 results["server_name"] = make_server_name(
                     outbound, results.get("country_code"), results.get("country")
                 )
-                # ссылку переименовываем только если страна известна
                 if results.get("country_code"):
                     results["link"] = rename_link(link, results["server_name"])
             finally:
