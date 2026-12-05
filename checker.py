@@ -12,22 +12,26 @@ from urllib.parse import urlsplit, parse_qs, unquote, quote
 import requests
 
 
-VERSION = "9.0"
+VERSION = "9.1"
 
-TEST_URL = "https://www.gstatic.com/generate_204"
-TEST_STATUSES = (204,)
+TEST_URLS = {
+    "google": ("https://www.gstatic.com/generate_204", (204,)),
+    "telegram": ("https://web.telegram.org/", (200, 301, 302, 307, 308)),
+    "youtube": ("https://www.youtube.com/generate_204", (204,)),
+}
+
+REQUIRED_SITES = ("google", "telegram")
 
 IP_SERVICES = (
     "http://ip-api.com/json/?fields=status,message,country,countryCode,query",
     "https://ipwho.is/",
 )
 
-# Бюджет времени на один сервер: до ~5 сек старт/система + до 5 сек сама проверка
-START_TIMEOUT = 4.0
-PROXY_TIMEOUT = 5.0
-IP_TIMEOUT = 3.0
+TIMEOUT = 6
+START_TIMEOUT = 5
 RETRIES = 1
 RETRY_DELAY = 0.0
+STABILITY_CHECKS = 0
 
 WORKERS = 10
 SING_BOX = "sing-box"
@@ -385,15 +389,16 @@ def get_free_port():
         return sock.getsockname()[1]
 
 
-def wait_for_port(port, process, deadline_ts):
-    while time.time() < deadline_ts:
+def wait_for_port(port, process):
+    deadline = time.time() + START_TIMEOUT
+    while time.time() < deadline:
         if process.poll() is not None:
             return False
         try:
-            with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+            with socket.create_connection(("127.0.0.1", port), timeout=0.25):
                 return True
         except OSError:
-            time.sleep(0.08)
+            time.sleep(0.1)
     return False
 
 
@@ -402,7 +407,7 @@ def stop_process(process):
         return
     process.terminate()
     try:
-        process.wait(timeout=1.5)
+        process.wait(timeout=2)
     except subprocess.TimeoutExpired:
         process.kill()
         process.wait()
@@ -423,7 +428,7 @@ def check_ip(proxy):
     try:
         for url in IP_SERVICES:
             try:
-                response = session.get(url, proxies={"http": proxy, "https": proxy}, timeout=IP_TIMEOUT)
+                response = session.get(url, proxies={"http": proxy, "https": proxy}, timeout=TIMEOUT)
                 parsed = parse_ip_data(response.json())
             except Exception:
                 continue
@@ -462,29 +467,29 @@ def rename_link(link, name):
     return f"{base_link}#{quote(name)}"
 
 
-def test_proxy_get(session, proxies, timeout_sec):
-    for attempt in range(RETRIES):
+def test_endpoint(session, url, proxies, ok_statuses=(204,), retries=None):
+    attempts = RETRIES if retries is None else retries
+    for attempt in range(attempts):
         try:
             start_time = time.time()
             response = session.get(
-                TEST_URL,
+                url,
                 proxies=proxies,
                 headers={"Connection": "close"},
-                timeout=max(0.5, float(timeout_sec)),
+                timeout=TIMEOUT,
                 allow_redirects=False,
             )
             ping_ms = int((time.time() - start_time) * 1000)
-            if response.status_code in TEST_STATUSES:
+            if response.status_code in ok_statuses:
                 return True, ping_ms
         except requests.RequestException:
             pass
-        if attempt + 1 < RETRIES and RETRY_DELAY > 0:
+        if attempt + 1 < attempts and RETRY_DELAY > 0:
             time.sleep(RETRY_DELAY)
     return False, None
 
 
 def check_link(link):
-    t0 = time.time()
     results = {
         "working": False,
         "google": False,
@@ -533,27 +538,43 @@ def check_link(link):
                 raise RuntimeError("sing-box not found (check SING_BOX path)")
 
             try:
-                start_deadline = min(t0 + START_TIMEOUT, time.time() + START_TIMEOUT)
-                if not wait_for_port(port, process, start_deadline):
-                    raise RuntimeError("sing-box did not start within 4s")
+                if not wait_for_port(port, process):
+                    raise RuntimeError("sing-box did not start")
 
                 proxy = f"http://127.0.0.1:{port}"
                 proxies = {"http": proxy, "https": proxy}
 
-                # Сама проверка через прокси — до PROXY_TIMEOUT (5 сек)
-                ok, ping = test_proxy_get(session, proxies, PROXY_TIMEOUT)
+                sites = {}
+                url, statuses = TEST_URLS["google"]
+                ok, ping = test_endpoint(session, url, proxies, statuses)
                 results["ping"] = ping
-                results["google"] = ok
-                results["sites"] = {"google": ok}
-                results["working"] = ok
+
+                if ok and STABILITY_CHECKS > 0:
+                    for _ in range(STABILITY_CHECKS):
+                        again, _ping = test_endpoint(session, url, proxies, statuses, retries=1)
+                        if not again:
+                            ok = False
+                            break
+                sites["google"] = ok
 
                 if ok:
+                    for name, (url, statuses) in TEST_URLS.items():
+                        if name != "google":
+                            sites[name], _ = test_endpoint(session, url, proxies, statuses)
+
+                results["sites"] = sites
+                results["google"] = sites.get("google", False)
+                results["telegram"] = sites.get("telegram", False)
+                results["working"] = all(sites.get(name) for name in REQUIRED_SITES)
+
+                if results["working"]:
                     results.update(check_ip(proxy))
-                    results["server_name"] = make_server_name(
-                        outbound, results.get("country_code"), results.get("country")
-                    )
-                    if results.get("country_code"):
-                        results["link"] = rename_link(link, results["server_name"])
+
+                results["server_name"] = make_server_name(
+                    outbound, results.get("country_code"), results.get("country")
+                )
+                if results.get("country_code"):
+                    results["link"] = rename_link(link, results["server_name"])
             finally:
                 stop_process(process)
     except Exception as error:
