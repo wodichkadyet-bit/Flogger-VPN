@@ -1,6 +1,5 @@
 https://admin2.vspboost.ru/s/rZ7ekY
 https://sub.vlessfo.ru/vlessforu/working_configs.txt
 https://clck.ly/3WnEfT
-https://t.me/outlineOpenKey
-
-
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer
