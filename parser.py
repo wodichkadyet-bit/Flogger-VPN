@@ -27,8 +27,8 @@ MAX_SERVERS = 70
 CHECK_WORKERS = 10
 SERVER_TTL_HOURS = 24  # сервер, которого уже сутки нет ни в одном источнике, удаляется
 # Оформление подписки в клиенте (читается из первых строк subscription.txt)
-PROFILE_TITLE = "ShotGuard VPN"
-PROFILE_ANNOUNCE = "✨ Наш ТГ канал: https://t.me/shotguardvpn_free_conf | 🆓 Бесплатная подписка | ✅ Без Ограничений!"
+PROFILE_TITLE = "Flogger VPN"
+PROFILE_ANNOUNCE = "✨ Наш ТГ канал: https://t.me/Flogger_VPN | 🆓 Бесплатная подписка | ✅ Без Ограничений!"
 PROFILE_UPDATE_INTERVAL = 1  # как часто клиент сам обновляет подписку, в часах
 
 SERVER_MAX_AGE_HOURS = 48  # сервер старше этого возраста считается старым и идёт в подписку в последнюю очередь
