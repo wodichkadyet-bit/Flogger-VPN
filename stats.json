@@ -1,16 +1,16 @@
 {
   "version": "8.9",
-  "updated": "2026-12-23T05:08:15.047512+00:00",
+  "updated": "2026-12-23T12:49:47.680717+00:00",
   "sources": 3,
   "source_errors": 0,
-  "found": 376,
-  "new": 367,
-  "expired": 1,
-  "checked": 394,
-  "working": 96,
-  "fresh": 92,
-  "old": 4,
+  "found": 320,
+  "new": 288,
+  "expired": 0,
+  "checked": 358,
+  "working": 82,
+  "fresh": 80,
+  "old": 2,
   "subscription": 70,
-  "removed_dead": 292,
-  "duration_seconds": 118.23
+  "removed_dead": 272,
+  "duration_seconds": 92.46
 }
