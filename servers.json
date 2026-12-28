@@ -1,35 +1,15 @@
 {
   "version": "8.9",
-  "updated": "2026-12-28T08:58:19.659747+00:00",
+  "updated": "2026-12-28T20:27:27.166379+00:00",
   "servers": [
-    {
-      "id": "c3872e2c0742c2f4de255fb9e2e1dd2dbb92ce1f42099093570b424c07b85f31",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.182.106:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657257+00:00",
-      "last_success": "2026-12-28T08:58:19.657261+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.83.79.106",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 86
-    },
     {
       "id": "a5bcb33cb15c172671036577338b354b600d3e274687a39d700d2aa69c05178c",
       "protocol": "vless",
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@176.126.194.25:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AC%F0%9F%87%A7%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
       "first_seen": "2026-12-28T08:56:51.117818+00:00",
       "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659200+00:00",
-      "last_success": "2026-12-28T08:58:19.659203+00:00",
+      "last_checked": "2026-12-28T20:27:27.165604+00:00",
+      "last_success": "2026-12-28T20:27:27.165646+00:00",
       "failures": 0,
       "status": "working",
       "ip": "176.126.193.22",
@@ -40,287 +20,7 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇬🇧 Великобритания | VLESS",
-      "ping": 111
-    },
-    {
-      "id": "735c9fb805f809f1dabdb81604d5cb316b41b921bbd95b0d924fcea46ef2519c",
-      "protocol": "vless",
-      "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.216:23576?flow=xtls-rprx-vision&security=reality&sni=fuck.rkn&fp=random&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657310+00:00",
-      "last_success": "2026-12-28T08:58:19.657314+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "15.204.97.216",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 162
-    },
-    {
-      "id": "f4b43d5610c3a5b95121cd886fca94dd03b83b1a2b42bbf4cf8ffbdc48c21c0d",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@68.67.199.106:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658632+00:00",
-      "last_success": "2026-12-28T08:58:19.658635+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "216.122.160.109",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 186
-    },
-    {
-      "id": "d248bec64dcad53169ddd63469a02f8a77b23d8e9ee6917b8a091c45bd69e1fc",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@68.67.199.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658609+00:00",
-      "last_success": "2026-12-28T08:58:19.658612+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "216.122.160.5",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 189
-    },
-    {
-      "id": "8ed5db7d557a2240de08a6244eb667d4e2626409e0d2c0d47763743f5d987b8a",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@173.232.201.61:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657296+00:00",
-      "last_success": "2026-12-28T08:58:19.657301+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "173.232.201.186",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 193
-    },
-    {
-      "id": "1f4524d213b298734615897475acd955253bc0ef0c9f8731d6d28219a481840b",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.133:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657230+00:00",
-      "last_success": "2026-12-28T08:58:19.657233+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.1.233.128",
-      "country": "Canada",
-      "country_code": "CA",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇦 Канада | VLESS",
-      "ping": 198
-    },
-    {
-      "id": "6f10f6dc8f65baa45218d83e7dd65be054078facd55e28bf85b8b955dccfdd06",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.151:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659221+00:00",
-      "last_success": "2026-12-28T08:58:19.659225+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.1.233.153",
-      "country": "Canada",
-      "country_code": "CA",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇦 Канада | VLESS",
-      "ping": 198
-    },
-    {
-      "id": "0ca1617e1a0492149b0c20ae63835e05c93703e5a857781df3c3a18dd974527c",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.16:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657222+00:00",
-      "last_success": "2026-12-28T08:58:19.657225+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.1.233.16",
-      "country": "Canada",
-      "country_code": "CA",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇦 Канада | VLESS",
-      "ping": 199
-    },
-    {
-      "id": "78258fed41f6949f0d36c59f7aa8c641b8247f3f49a0521e32aa5dc12753926a",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659188+00:00",
-      "last_success": "2026-12-28T08:58:19.659191+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.1.233.16",
-      "country": "Canada",
-      "country_code": "CA",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇦 Канада | VLESS",
-      "ping": 199
-    },
-    {
-      "id": "30b35fead6f45cabaf30b41b6f710f4fca0ac9266f7489545e97576c321a9861",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@185.116.173.7:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-26T21:09:50.744582+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657323+00:00",
-      "last_success": "2026-12-28T08:58:19.657327+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "176.25.146.151",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 200
-    },
-    {
-      "id": "51732fdfea87f03c4b11c3899704cf0c74b43c87ac89b8263d4c0102b04a4dbd",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@207.210.125.34:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659077+00:00",
-      "last_success": "2026-12-28T08:58:19.659081+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "207.210.125.163",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 201
-    },
-    {
-      "id": "8b15c9e25a06a56455de78f001b233cc3e86891737c4312b5ad6049382cb1681",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.151:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
-      "first_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657202+00:00",
-      "last_success": "2026-12-28T08:58:19.657207+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.1.233.153",
-      "country": "Canada",
-      "country_code": "CA",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇦 Канада | VLESS",
-      "ping": 202
-    },
-    {
-      "id": "7419e319d57c2cb73f85d82f965b7f2dba6e626ae9e9f3da1d375e1d9a41e5df",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.79:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657213+00:00",
-      "last_success": "2026-12-28T08:58:19.657217+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.1.233.81",
-      "country": "Canada",
-      "country_code": "CA",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇦 Канада | VLESS",
-      "ping": 202
-    },
-    {
-      "id": "32b88ae5d6064d8a8de271bc2d7ac520ffc01129ab4b3e9557fdbcfa0a5a5e3a",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@50.3.39.61:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657283+00:00",
-      "last_success": "2026-12-28T08:58:19.657287+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "50.3.39.190",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 203
-    },
-    {
-      "id": "d9b16d02aafed4af4d4b83fad75d6ebadccfa9f01acdf30f7efc662f0cf4e432",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@76.9.109.70:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-27T01:04:53.939499+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657270+00:00",
-      "last_success": "2026-12-28T08:58:19.657274+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "74.115.0.73",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 206
+      "ping": 137
     },
     {
       "id": "a0a52c7b790a117e10b1ba0f30182d2c6d2b0106a3251305859d5c7044d7ccb3",
@@ -328,8 +28,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@167.88.61.149:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
       "first_seen": "2026-12-28T01:46:22.591585+00:00",
       "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657336+00:00",
-      "last_success": "2026-12-28T08:58:19.657339+00:00",
+      "last_checked": "2026-12-28T20:27:27.165714+00:00",
+      "last_success": "2026-12-28T20:27:27.165717+00:00",
       "failures": 0,
       "status": "working",
       "ip": "167.88.61.149",
@@ -340,7 +40,87 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇺🇸 США | VLESS",
-      "ping": 221
+      "ping": 183
+    },
+    {
+      "id": "78258fed41f6949f0d36c59f7aa8c641b8247f3f49a0521e32aa5dc12753926a",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.212.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/#%F0%9F%87%A8%F0%9F%87%A6%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%B4%D0%B0%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165701+00:00",
+      "last_success": "2026-12-28T20:27:27.165704+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "198.1.233.16",
+      "country": "Canada",
+      "country_code": "CA",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇨🇦 Канада | VLESS",
+      "ping": 276
+    },
+    {
+      "id": "d248bec64dcad53169ddd63469a02f8a77b23d8e9ee6917b8a091c45bd69e1fc",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@68.67.199.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165684+00:00",
+      "last_success": "2026-12-28T20:27:27.165688+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "216.122.160.5",
+      "country": "United States",
+      "country_code": "US",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇺🇸 США | VLESS",
+      "ping": 322
+    },
+    {
+      "id": "51732fdfea87f03c4b11c3899704cf0c74b43c87ac89b8263d4c0102b04a4dbd",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@207.210.125.34:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165708+00:00",
+      "last_success": "2026-12-28T20:27:27.165711+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "207.210.125.163",
+      "country": "United States",
+      "country_code": "US",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇺🇸 США | VLESS",
+      "ping": 322
+    },
+    {
+      "id": "f4b43d5610c3a5b95121cd886fca94dd03b83b1a2b42bbf4cf8ffbdc48c21c0d",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@68.67.199.106:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165672+00:00",
+      "last_success": "2026-12-28T20:27:27.165678+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "216.122.160.109",
+      "country": "United States",
+      "country_code": "US",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇺🇸 США | VLESS",
+      "ping": 326
     },
     {
       "id": "7a6414461a2db762cbd42371468460e0f84236c2187e07b35469727d13bbb5da",
@@ -348,8 +128,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@169.197.141.182:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
       "first_seen": "2026-12-28T01:46:22.591585+00:00",
       "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657148+00:00",
-      "last_success": "2026-12-28T08:58:19.657168+00:00",
+      "last_checked": "2026-12-28T20:27:27.165724+00:00",
+      "last_success": "2026-12-28T20:27:27.165727+00:00",
       "failures": 0,
       "status": "working",
       "ip": "169.197.141.182",
@@ -360,267 +140,7 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇺🇸 США | VLESS",
-      "ping": 237
-    },
-    {
-      "id": "f6d68617a4a4d4b76f9a0bc24efd17af401389f252730ebf6b12fd81ac5601cb",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@38.86.135.158:8443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=adfstat.yandex.ru&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658764+00:00",
-      "last_success": "2026-12-28T08:58:19.658767+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "38.86.135.158",
-      "country": "United States",
-      "country_code": "US",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 450
-    },
-    {
-      "id": "18f2549100eb41cf9661d926e7ed8545494d026ee03def357fb249f35d88ed40",
-      "protocol": "vless",
-      "link": "vless://8e8aed49-cd8c-4673-9673-28f274a1f861@89.125.124.254:443?flow=xtls-rprx-vision&security=reality&sni=uk.vitform.com.ru&fp=firefox&pbk=eDY1YyoxhNWwBG3upVuAGL0XbaJTrRId_ZVktZDDfT4&sid=a1b2c3d4e5f6#%F0%9F%87%AC%F0%9F%87%A7%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657790+00:00",
-      "last_success": "2026-12-28T08:58:19.657793+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "89.125.124.254",
-      "country": "United Kingdom",
-      "country_code": "GB",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇬🇧 Великобритания | VLESS",
-      "ping": 465
-    },
-    {
-      "id": "f0c4b203f5e55707b307e15e610e8493166c52326cda6d1bf7302fb0444b9aa0",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.92.58.52:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657362+00:00",
-      "last_success": "2026-12-28T08:58:19.657366+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "178.92.58.178",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 483
-    },
-    {
-      "id": "27e0c31584e8de796f96758075712a63040d134853d9103d05682b599dc83101",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@78.105.114.16:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A8%F0%9F%87%B4%20Colombia%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657452+00:00",
-      "last_success": "2026-12-28T08:58:19.657457+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "78.105.114.144",
-      "country": "Colombia",
-      "country_code": "CO",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇨🇴 Colombia | VLESS",
-      "ping": 493
-    },
-    {
-      "id": "60c48fb5e708dc26ab72c5f03c667fce08d9eaa611057f3dba0929f5e5f3cb52",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.23.165.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659255+00:00",
-      "last_success": "2026-12-28T08:58:19.659258+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "82.23.165.146",
-      "country": "The Netherlands",
-      "country_code": "NL",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇳🇱 Нидерланды | VLESS",
-      "ping": 501
-    },
-    {
-      "id": "8951dcf4bb3044bc455f4d367ffc1ac029394d2ef518ae8f1e754b90c216af1d",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.93.91.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657375+00:00",
-      "last_success": "2026-12-28T08:58:19.657379+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "178.93.91.138",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 503
-    },
-    {
-      "id": "281852b92cace9f5ebc5be8ff6a7e71964c713b6013695976fa5d681ce5eac31",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.92.58.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657348+00:00",
-      "last_success": "2026-12-28T08:58:19.657353+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "178.92.58.137",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 506
-    },
-    {
-      "id": "c16c420fccecd10a53351dc1943dfa1212c9990f2efa322554ba196f455300cd",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.23.165.52:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
-      "first_seen": "2026-12-26T21:09:50.744582+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657478+00:00",
-      "last_success": "2026-12-28T08:58:19.657482+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "82.23.165.177",
-      "country": "The Netherlands",
-      "country_code": "NL",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇳🇱 Нидерланды | VLESS",
-      "ping": 506
-    },
-    {
-      "id": "8712230b2afb164e308edd1960f10c6c337fef0549eac4d05ed176a011d3dbf7",
-      "protocol": "vless",
-      "link": "vless://b3c836d3-f77a-4157-9cc7-4712117d0a19@154.86.119.208:443?flow=xtls-rprx-vision&security=reality&sni=nodenew1.brutalnode.site&fp=firefox&pbk=PbchU045AYV05ivwtRNlEyQdZFCiefusQImubvBS_0E&sid=b39a5a4ac413d9c0#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657388+00:00",
-      "last_success": "2026-12-28T08:58:19.657392+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "154.86.119.208",
-      "country": "The Netherlands",
-      "country_code": "NL",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇳🇱 Нидерланды | VLESS",
-      "ping": 509
-    },
-    {
-      "id": "71302b933f371cc05961324e0e437eabfe7f0a830cb6ddb381912f7c417f6a5d",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@167.17.64.132:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657604+00:00",
-      "last_success": "2026-12-28T08:58:19.657609+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "167.17.64.132",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 510
-    },
-    {
-      "id": "3e6ffa539fbd4957ea33045117d39b0e27410038f9fb3d8c84015a69143d8237",
-      "protocol": "vless",
-      "link": "vless://196beede-f025-40e9-9843-94837d021dcd@5.8.34.15:443?flow=xtls-rprx-vision&security=reality&sni=www.ubuntu.com&fp=firefox&pbk=U98P9CypcbX3kw7CtFwn_comcSe4Pxz6XDXep6WIzj0&sid=fdf99e88129d7503#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
-      "first_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657415+00:00",
-      "last_success": "2026-12-28T08:58:19.657419+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "5.8.34.15",
-      "country": "The Netherlands",
-      "country_code": "NL",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇳🇱 Нидерланды | VLESS",
-      "ping": 514
-    },
-    {
-      "id": "3f1dc3722a69f67575311bd5455308b68784e8d74639992e8679f43ffb619e3d",
-      "protocol": "vless",
-      "link": "vless://2418be7f-eba6-4816-af52-91d6dd12fa97@98.142.252.155:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=vft_AQI7N5nuEmVTQOCTdvBptu8IJhUFxti34pMIr3I&fp=chrome&type=tcp&sni=www.ubuntu.com&sid=4798be7de4e76503&path=/#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657692+00:00",
-      "last_success": "2026-12-28T08:58:19.657695+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "98.142.252.155",
-      "country": "Netherlands",
-      "country_code": "NL",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇳🇱 Нидерланды | VLESS",
-      "ping": 515
-    },
-    {
-      "id": "9e14398b3c678e22f9ff1f19c4f4caffff4314ca8369eef8653bc0ab6cbf700a",
-      "protocol": "vless",
-      "link": "vless://3bdb9b1b-7d0f-4ec0-a9b5-e141ea66ce2d@82.41.188.205:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=7hfcirs6-nnlG8lUlMjxMjAkDYYqcTQ68QtZXFy6SWI&fp=firefox&type=tcp&sni=11a3aet.al1.safetunn.shop&sid=8a554f2a5bffb13f#🇳🇱",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658982+00:00",
-      "last_success": "2026-12-28T08:58:19.658985+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": null,
-      "country": null,
-      "country_code": null,
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🌐 Неизвестно | VLESS",
-      "ping": 515
+      "ping": 361
     },
     {
       "id": "4a69996ad8d809ad9a8cfce0a2d4cd76d151e576e91d212add430d98731dc097",
@@ -628,8 +148,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@95.155.131.43:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
       "first_seen": "2026-12-28T08:56:51.117818+00:00",
       "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659120+00:00",
-      "last_success": "2026-12-28T08:58:19.659124+00:00",
+      "last_checked": "2026-12-28T20:27:27.165757+00:00",
+      "last_success": "2026-12-28T20:27:27.165761+00:00",
       "failures": 0,
       "status": "working",
       "ip": "159.253.3.44",
@@ -640,287 +160,7 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇳🇱 Нидерланды | VLESS",
-      "ping": 515
-    },
-    {
-      "id": "df72e532f15a1be6b367836381f0eac23d94c3289765ca5be679d0d97b0a58ec",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@172.99.189.151:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657538+00:00",
-      "last_success": "2026-12-28T08:58:19.657542+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "172.99.189.151",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 522
-    },
-    {
-      "id": "1e6156060f4048ec7b1d794be72b8ff440d34f53a5060f51614b11285eee336d",
-      "protocol": "vless",
-      "link": "vless://a5d47cbf-5cc7-4054-a4af-9db90eb080f1@198.16.105.121:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=j5qmR8E9er-0n5zZbK6s_SdvYm-tYlraXVYm49ArWS8&fp=firefox&type=tcp&sni=uk.bvps.cloud&sid=60debb3ab744d8ce#%F0%9F%87%AC%F0%9F%87%A7%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657401+00:00",
-      "last_success": "2026-12-28T08:58:19.657407+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "198.16.105.109",
-      "country": "United Kingdom",
-      "country_code": "GB",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇬🇧 Великобритания | VLESS",
-      "ping": 523
-    },
-    {
-      "id": "cdae1a8a7cc7cf3d20d80948a03eeae374877f4077b2cf817419a6c3c074613c",
-      "protocol": "vless",
-      "link": "vless://2fdf0aa3-2133-471b-a20e-c1abcf3fee74@109.66.98.77:443?flow=xtls-rprx-vision&security=reality&sni=3635cct.nl20.h1clayd.shop&fp=firefox&pbk=3NaCOBUb50z09hFJyI2X3RyW-FNEiC2PDxP8BssY-2c&sid=ba451acdec853fb8#%F0%9F%87%AE%F0%9F%87%B1%20%D0%98%D0%B7%D1%80%D0%B0%D0%B8%D0%BB%D1%8C%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657465+00:00",
-      "last_success": "2026-12-28T08:58:19.657470+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "109.66.98.68",
-      "country": "Israel",
-      "country_code": "IL",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇮🇱 Израиль | VLESS",
-      "ping": 524
-    },
-    {
-      "id": "837b635c85597b30c46111cc5c071ba2b48b36be684598b62b74cbdf8f0452b7",
-      "protocol": "vless",
-      "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@104.164.82.74:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&type=tcp&sni=mother-earth.fyi#🇫🇷",
-      "first_seen": "2026-12-26T21:09:50.744582+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657617+00:00",
-      "last_success": "2026-12-28T08:58:19.657620+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": null,
-      "country": null,
-      "country_code": null,
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🌐 Неизвестно | VLESS",
-      "ping": 525
-    },
-    {
-      "id": "403830ce89fce66ba09bbcd76b94d1ddf4c4725b46602080a58e982ef92f9517",
-      "protocol": "vless",
-      "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@104.164.82.74:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&type=tcp&sni=mother-earth.fyi&host=mother-earth.fyi&path=/#🇫🇷",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657583+00:00",
-      "last_success": "2026-12-28T08:58:19.657587+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": null,
-      "country": null,
-      "country_code": null,
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🌐 Неизвестно | VLESS",
-      "ping": 528
-    },
-    {
-      "id": "137b43c6e7ab000f4646cde4a6c4259103226138deb10e5029482cd2107a66ed",
-      "protocol": "vless",
-      "link": "vless://3e5a3850-35d1-4e6d-9028-33a65af4903b@94.126.225.119:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=0UU8Ko7mNFGspv-PWgpn5I4NUmKP81TJLJJDcUn_iCY&fp=firefox&type=tcp&sni=www.ubuntu.com&sid=0158b5b2be800c56#%F0%9F%87%A7%F0%9F%87%AA%20%D0%91%D0%B5%D0%BB%D1%8C%D0%B3%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657440+00:00",
-      "last_success": "2026-12-28T08:58:19.657444+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "94.126.225.119",
-      "country": "Belgium",
-      "country_code": "BE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇧🇪 Бельгия | VLESS",
-      "ping": 529
-    },
-    {
-      "id": "9cbb7fb4e45ec2191000fb31f09e11ebde276929491d93fd035ee52fe3d00593",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.142:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657548+00:00",
-      "last_success": "2026-12-28T08:58:19.657552+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.204.212.145",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 533
-    },
-    {
-      "id": "7d06ce2ca7efc0ecaeaade20ffc580f060ba79365e24ab367517e4e30240ed73",
-      "protocol": "vless",
-      "link": "vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&type=tcp&sni=mother-earth.fyi#🇫🇷",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657514+00:00",
-      "last_success": "2026-12-28T08:58:19.657517+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": null,
-      "country": null,
-      "country_code": null,
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🌐 Неизвестно | VLESS",
-      "ping": 534
-    },
-    {
-      "id": "8501401b8a35c5dcf54a9d6cb98f4a41657cd20d2ec81473820ec8734085cf6c",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.196:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657525+00:00",
-      "last_success": "2026-12-28T08:58:19.657529+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.204.212.199",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 537
-    },
-    {
-      "id": "2648a0e4b131801627cb2afcebf101756f264f4df8004a8e2d59e451e0005029",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@172.99.189.167:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657729+00:00",
-      "last_success": "2026-12-28T08:58:19.657732+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "172.99.189.167",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 538
-    },
-    {
-      "id": "1fa3fc8d043d73d6d1a11849651415378659917d497ab9239008e3a0f86a1047",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@167.17.64.154:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657778+00:00",
-      "last_success": "2026-12-28T08:58:19.657781+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "167.17.64.154",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 538
-    },
-    {
-      "id": "eb7f85c94045883e4f95e3549537c3ddf62d7363a6e83d144d10f07c5153038e",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.178:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T21:09:50.744582+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658875+00:00",
-      "last_success": "2026-12-28T08:58:19.658879+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "212.17.233.180",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 541
-    },
-    {
-      "id": "5a372df2d30df16a84f75d23475a7bdedc8c9a5b166d15bf4c0cc3d3ee3df1bc",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.134:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659176+00:00",
-      "last_success": "2026-12-28T08:58:19.659180+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "104.250.162.87",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 543
-    },
-    {
-      "id": "08f14cfdc849eb0f9697407635a48569a60ecb32bcb99164cbcaf20287483213",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.70:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658896+00:00",
-      "last_success": "2026-12-28T08:58:19.658899+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "151.247.101.13",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 544
+      "ping": 594
     },
     {
       "id": "071785b25482b1ed1ba32596d49e682cfde7bc5c511fdbdd3b76d6db5f23b317",
@@ -928,8 +168,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@188.221.171.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
       "first_seen": "2026-12-26T21:09:50.744582+00:00",
       "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657428+00:00",
-      "last_success": "2026-12-28T08:58:19.657432+00:00",
+      "last_checked": "2026-12-28T20:27:27.165809+00:00",
+      "last_success": "2026-12-28T20:27:27.165812+00:00",
       "failures": 0,
       "status": "working",
       "ip": "188.221.171.144",
@@ -940,207 +180,7 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇺🇸 США | VLESS",
-      "ping": 545
-    },
-    {
-      "id": "de88b37da0cc1451181836048a342227cd214ab09bbe59e70331ab4b8ed542af",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@162.19.82.57:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657667+00:00",
-      "last_success": "2026-12-28T08:58:19.657671+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "162.19.82.57",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 546
-    },
-    {
-      "id": "f920ca0dabce3b99a83e37da31dd202cf5fc2b33d1237e205c5a024a401040e4",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.43:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659088+00:00",
-      "last_success": "2026-12-28T08:58:19.659092+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "212.17.233.39",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 546
-    },
-    {
-      "id": "5855738ba7a9d595f10c40f91014fb0a7616393dc9ac7b602b2d01717a6a6eb8",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.124:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/,DE#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.657573+00:00",
-      "last_success": "2026-12-28T08:58:19.657577+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.204.212.125",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 547
-    },
-    {
-      "id": "54310d93269fd4db2afc906c472a9f66b6a52d6fc76fc82c82fb1752ea0cb60f",
-      "protocol": "vless",
-      "link": "vless://da2eb7cb-3d82-597a-80de-ddde254f8b0e@144.31.34.176:443?security=reality&sni=e2.cookiesvpn.top&fp=firefox&pbk=lrSZxWMNzoCQDK5SbPHy0Iy_P3zZFfb88VHNQyhhbSc&sid=5e4f8578761d2974&type=grpc&serviceName=cookies-reality-grpc#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657679+00:00",
-      "last_success": "2026-12-28T08:58:19.657683+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "31.77.57.47",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 548
-    },
-    {
-      "id": "b90b2c7bf91b10e547e9d8a53b55fe835e1fbd8c2d00fd2bede02a4fdd2aef0d",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@57.128.117.185:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657641+00:00",
-      "last_success": "2026-12-28T08:58:19.657658+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "57.128.117.185",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 549
-    },
-    {
-      "id": "205df49c936152b7d18d5b8f0b1746060edf8c1536b2ef17ad0182ee7ce17c6e",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.151:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658947+00:00",
-      "last_success": "2026-12-28T08:58:19.658950+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.204.212.149",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 549
-    },
-    {
-      "id": "dee4a3149400f82c9dc80a3c702592131ab0cba3f06d4092a64862f1df103b5d",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.61:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659165+00:00",
-      "last_success": "2026-12-28T08:58:19.659168+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "212.17.233.59",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 550
-    },
-    {
-      "id": "b5d9115d1674265048940e2914b6bd573d7ed6f256b66f11a370b2d172185554",
-      "protocol": "vless",
-      "link": "vless://3eebb901-0397-4880-9214-da45609212fe@93.114.56.79:60201?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU&fp=chrome&type=tcp&sni=www.cloudflare.com&sid=1f2519bb96e5589c#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T17:02:38.808036+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657704+00:00",
-      "last_success": "2026-12-28T08:58:19.657708+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "93.114.56.79",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 551
-    },
-    {
-      "id": "5540390a9088ebb74c9cf86e5bacecb0332bd33d5237aa243707ad9a571d2746",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.79:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T01:04:53.939499+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658936+00:00",
-      "last_success": "2026-12-28T08:58:19.658939+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "151.247.101.23",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 551
-    },
-    {
-      "id": "4598ac7bc9826d296d9026edaf7012f4ef0c340d35685d076c444a653b55af1c",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.133:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/,DE#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T01:04:53.939499+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659233+00:00",
-      "last_success": "2026-12-28T08:58:19.659236+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.204.212.135",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 551
+      "ping": 607
     },
     {
       "id": "ec7bc63e0869d25e2a2968c2209f2825a31c791bc1867b71cfc5edd4c1c4da37",
@@ -1148,8 +188,8 @@
       "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@62.210.91.10:23576?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&fp=firefox&type=tcp&sni=fuck.rkn&sid=01&spx=/HesarWeb#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
       "first_seen": "2026-12-28T01:46:22.591585+00:00",
       "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657741+00:00",
-      "last_success": "2026-12-28T08:58:19.657744+00:00",
+      "last_checked": "2026-12-28T20:27:27.165870+00:00",
+      "last_success": "2026-12-28T20:27:27.165872+00:00",
       "failures": 0,
       "status": "working",
       "ip": "62.210.91.10",
@@ -1160,107 +200,7 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 554
-    },
-    {
-      "id": "85afc3ed6036edff1e0381fb405ccae7fb6c91537e6d584c5b98187ae5b5d06d",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.79:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658958+00:00",
-      "last_success": "2026-12-28T08:58:19.658962+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "64.204.212.77",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 554
-    },
-    {
-      "id": "64522dac92fa7702e922f0842a5e9723f466a583b39eb802dedc0835c7bd63a0",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.187:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657501+00:00",
-      "last_success": "2026-12-28T08:58:19.657505+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "212.17.233.190",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 556
-    },
-    {
-      "id": "077df921730eee065a1ccf16442eed8e7427d50d3d7dcf80ed3b0794c5a22453",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@57.128.126.34:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_seen": "2026-12-27T14:55:16.609169+00:00",
-      "last_checked": "2026-12-28T08:58:19.657561+00:00",
-      "last_success": "2026-12-28T08:58:19.657565+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "57.128.126.34",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 558
-    },
-    {
-      "id": "037714f9898ec1994bdedc731ee273ade5b22389ed59ab24474f02559249f660",
-      "protocol": "vless",
-      "link": "vless://b28b961d-a230-4259-918d-57230f1a74eb@45.13.226.225:443?flow=xtls-rprx-vision&security=reality&sni=www.ubuntu.com&fp=firefox&pbk=0Ja5mPh9DFuigzQVeCBS-IXirEU4SrK6Q5IL0zhkJTE&sid=ddb51529ec3fe73a#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657628+00:00",
-      "last_success": "2026-12-28T08:58:19.657632+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "45.13.226.225",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 560
-    },
-    {
-      "id": "25d6e0b9c3ab80a7ae5cf925f158c1848ba1f2d47de0563ae7d9a9fe3bcc2993",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.161:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658805+00:00",
-      "last_success": "2026-12-28T08:58:19.658808+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "151.247.101.52",
-      "country": "Germany",
-      "country_code": "DE",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 564
+      "ping": 609
     },
     {
       "id": "e6bda65592c0a16012fd0073d8ff898a0169511cb54cf618e16dbe805c7b9a04",
@@ -1268,8 +208,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@185.176.204.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
       "first_seen": "2026-12-28T08:56:51.117818+00:00",
       "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.659046+00:00",
-      "last_success": "2026-12-28T08:58:19.659050+00:00",
+      "last_checked": "2026-12-28T20:27:27.165886+00:00",
+      "last_success": "2026-12-28T20:27:27.165888+00:00",
       "failures": 0,
       "status": "working",
       "ip": "185.176.204.143",
@@ -1280,47 +220,27 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 565
+      "ping": 619
     },
     {
-      "id": "98334e13b2a360f8a0af84d5a54ae959ea4de43625e472f0b104059620d6714c",
+      "id": "137b43c6e7ab000f4646cde4a6c4259103226138deb10e5029482cd2107a66ed",
       "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@212.135.83.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
-      "first_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_seen": "2026-12-28T08:56:51.117818+00:00",
-      "last_checked": "2026-12-28T08:58:19.658553+00:00",
-      "last_success": "2026-12-28T08:58:19.658557+00:00",
+      "link": "vless://3e5a3850-35d1-4e6d-9028-33a65af4903b@94.126.225.119:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=0UU8Ko7mNFGspv-PWgpn5I4NUmKP81TJLJJDcUn_iCY&fp=firefox&type=tcp&sni=www.ubuntu.com&sid=0158b5b2be800c56#%F0%9F%87%A7%F0%9F%87%AA%20%D0%91%D0%B5%D0%BB%D1%8C%D0%B3%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T01:46:22.591585+00:00",
+      "last_seen": "2026-12-28T01:46:22.591585+00:00",
+      "last_checked": "2026-12-28T20:27:27.165776+00:00",
+      "last_success": "2026-12-28T20:27:27.165779+00:00",
       "failures": 0,
       "status": "working",
-      "ip": "212.135.83.132",
-      "country": "United States",
-      "country_code": "US",
+      "ip": "94.126.225.119",
+      "country": "Belgium",
+      "country_code": "BE",
       "google": true,
       "telegram": true,
       "ru_ok": null,
       "ru_ping": null,
-      "server_name": "🇺🇸 США | VLESS",
-      "ping": 568
-    },
-    {
-      "id": "f7d153236060e0eab05c831ede0a8ce1b3e6a20938e0f7b65d889822a9f98685",
-      "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@38.109.228.7:52014?flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-26T10:41:47.193104+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657765+00:00",
-      "last_success": "2026-12-28T08:58:19.657769+00:00",
-      "failures": 0,
-      "status": "working",
-      "ip": "38.109.228.7",
-      "country": "France",
-      "country_code": "FR",
-      "google": true,
-      "telegram": true,
-      "ru_ok": null,
-      "ru_ping": null,
-      "server_name": "🇫🇷 Франция | VLESS",
-      "ping": 569
+      "server_name": "🇧🇪 Бельгия | VLESS",
+      "ping": 622
     },
     {
       "id": "3b5168dcd217dc0f06c45e9e8d7f3d1ba20781fef66235541934f0b62c00f9ed",
@@ -1328,8 +248,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@136.176.125.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B0%F0%9F%87%BF%20%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%20%7C%20VLESS",
       "first_seen": "2026-12-28T01:46:22.591585+00:00",
       "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657489+00:00",
-      "last_success": "2026-12-28T08:58:19.657492+00:00",
+      "last_checked": "2026-12-28T20:27:27.165896+00:00",
+      "last_success": "2026-12-28T20:27:27.165899+00:00",
       "failures": 0,
       "status": "working",
       "ip": "136.176.125.129",
@@ -1340,19 +260,39 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇰🇿 Казахстан | VLESS",
-      "ping": 574
+      "ping": 623
     },
     {
-      "id": "ef70f54bb3cd81c1e80c085b9deaa44637da2d74537d58fb04663cb985c60afb",
+      "id": "60c48fb5e708dc26ab72c5f03c667fce08d9eaa611057f3dba0929f5e5f3cb52",
       "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.208.186.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_checked": "2026-12-28T08:58:19.657753+00:00",
-      "last_success": "2026-12-28T08:58:19.657757+00:00",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.23.165.16:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165741+00:00",
+      "last_success": "2026-12-28T20:27:27.165745+00:00",
       "failures": 0,
       "status": "working",
-      "ip": "178.208.186.136",
+      "ip": "82.23.165.146",
+      "country": "The Netherlands",
+      "country_code": "NL",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇳🇱 Нидерланды | VLESS",
+      "ping": 624
+    },
+    {
+      "id": "eb7f85c94045883e4f95e3549537c3ddf62d7363a6e83d144d10f07c5153038e",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.178:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-26T21:09:50.744582+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165786+00:00",
+      "last_success": "2026-12-28T20:27:27.165790+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "212.17.233.180",
       "country": "Germany",
       "country_code": "DE",
       "google": true,
@@ -1360,27 +300,187 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇩🇪 Германия | VLESS",
-      "ping": 586
+      "ping": 625
     },
     {
-      "id": "bd46cb2b46144785ac81c0948d73f7cf3625c03c82a01d3a62bdad52a9ff15a0",
+      "id": "dee4a3149400f82c9dc80a3c702592131ab0cba3f06d4092a64862f1df103b5d",
       "protocol": "vless",
-      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@31.77.118.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%B0%20%D0%94%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
-      "first_seen": "2026-12-27T20:15:22.328312+00:00",
-      "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657802+00:00",
-      "last_success": "2026-12-28T08:58:19.657806+00:00",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.61:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165853+00:00",
+      "last_success": "2026-12-28T20:27:27.165856+00:00",
       "failures": 0,
       "status": "working",
-      "ip": "31.77.118.129",
-      "country": "Denmark",
-      "country_code": "DK",
+      "ip": "212.17.233.59",
+      "country": "Germany",
+      "country_code": "DE",
       "google": true,
       "telegram": true,
       "ru_ok": null,
       "ru_ping": null,
-      "server_name": "🇩🇰 Дания | VLESS",
-      "ping": 588
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 628
+    },
+    {
+      "id": "85afc3ed6036edff1e0381fb405ccae7fb6c91537e6d584c5b98187ae5b5d06d",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.79:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165876+00:00",
+      "last_success": "2026-12-28T20:27:27.165877+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "64.204.212.77",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 632
+    },
+    {
+      "id": "5855738ba7a9d595f10c40f91014fb0a7616393dc9ac7b602b2d01717a6a6eb8",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.124:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/,DE#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T01:46:22.591585+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165834+00:00",
+      "last_success": "2026-12-28T20:27:27.165839+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "64.204.212.125",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 642
+    },
+    {
+      "id": "5a372df2d30df16a84f75d23475a7bdedc8c9a5b166d15bf4c0cc3d3ee3df1bc",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.134:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com&path=/#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165795+00:00",
+      "last_success": "2026-12-28T20:27:27.165798+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "104.250.162.87",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 656
+    },
+    {
+      "id": "25d6e0b9c3ab80a7ae5cf925f158c1848ba1f2d47de0563ae7d9a9fe3bcc2993",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.161:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165880+00:00",
+      "last_success": "2026-12-28T20:27:27.165883+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "151.247.101.52",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 656
+    },
+    {
+      "id": "98334e13b2a360f8a0af84d5a54ae959ea4de43625e472f0b104059620d6714c",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@212.135.83.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=firefox&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165891+00:00",
+      "last_success": "2026-12-28T20:27:27.165893+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "212.135.83.132",
+      "country": "United States",
+      "country_code": "US",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇺🇸 США | VLESS",
+      "ping": 657
+    },
+    {
+      "id": "5540390a9088ebb74c9cf86e5bacecb0332bd33d5237aa243707ad9a571d2746",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.79:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-27T01:04:53.939499+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165859+00:00",
+      "last_success": "2026-12-28T20:27:27.165862+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "151.247.101.23",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 663
+    },
+    {
+      "id": "f920ca0dabce3b99a83e37da31dd202cf5fc2b33d1237e205c5a024a401040e4",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.242.31.43:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165816+00:00",
+      "last_success": "2026-12-28T20:27:27.165819+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "212.17.233.39",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 664
+    },
+    {
+      "id": "08f14cfdc849eb0f9697407635a48569a60ecb32bcb99164cbcaf20287483213",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.153.62.70:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165802+00:00",
+      "last_success": "2026-12-28T20:27:27.165805+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "151.247.101.13",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 665
     },
     {
       "id": "fa347776120c42ac92c02ec33967f2e5849e38490b857ec72b0ec961fee883b1",
@@ -1388,8 +488,8 @@
       "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.95.224.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B5%F0%9F%87%B1%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%7C%20VLESS",
       "first_seen": "2026-12-28T01:46:22.591585+00:00",
       "last_seen": "2026-12-28T01:46:22.591585+00:00",
-      "last_checked": "2026-12-28T08:58:19.657881+00:00",
-      "last_success": "2026-12-28T08:58:19.657885+00:00",
+      "last_checked": "2026-12-28T20:27:27.165906+00:00",
+      "last_success": "2026-12-28T20:27:27.165909+00:00",
       "failures": 0,
       "status": "working",
       "ip": "178.95.224.130",
@@ -1400,13 +500,173 @@
       "ru_ok": null,
       "ru_ping": null,
       "server_name": "🇵🇱 Польша | VLESS",
-      "ping": 590
+      "ping": 722
+    },
+    {
+      "id": "9e14398b3c678e22f9ff1f19c4f4caffff4314ca8369eef8653bc0ab6cbf700a",
+      "protocol": "vless",
+      "link": "vless://3bdb9b1b-7d0f-4ec0-a9b5-e141ea66ce2d@82.41.188.205:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=7hfcirs6-nnlG8lUlMjxMjAkDYYqcTQ68QtZXFy6SWI&fp=firefox&type=tcp&sni=11a3aet.al1.safetunn.shop&sid=8a554f2a5bffb13f#%F0%9F%87%A6%F0%9F%87%B1%20Albania%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165750+00:00",
+      "last_success": "2026-12-28T20:27:27.165753+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "82.27.77.182",
+      "country": "Albania",
+      "country_code": "AL",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇦🇱 Albania | VLESS",
+      "ping": 727
+    },
+    {
+      "id": "bd46cb2b46144785ac81c0948d73f7cf3625c03c82a01d3a62bdad52a9ff15a0",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@31.77.118.7:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=random&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%A9%F0%9F%87%B0%20%D0%94%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-27T20:15:22.328312+00:00",
+      "last_seen": "2026-12-28T01:46:22.591585+00:00",
+      "last_checked": "2026-12-28T20:27:27.165901+00:00",
+      "last_success": "2026-12-28T20:27:27.165903+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "31.77.118.129",
+      "country": "Denmark",
+      "country_code": "DK",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇰 Дания | VLESS",
+      "ping": 747
+    },
+    {
+      "id": "2866be1c23491ac99b78e5f47fe1f102450d19f2e4fed9eff6f5e7f7c971eb01",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.244.213.7:52014?security=reality&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=chrome&sni=cloudflare.com&type=tcp&headerType=none&host=cloudflare.com&path=/#%F0%9F%87%A7%F0%9F%87%B7%20%D0%91%D1%80%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_checked": "2026-12-28T20:27:27.166185+00:00",
+      "last_success": "2026-12-28T20:27:27.166187+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "151.244.215.3",
+      "country": "Brazil",
+      "country_code": "BR",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇧🇷 Бразилия | VLESS",
+      "ping": 816
+    },
+    {
+      "id": "205df49c936152b7d18d5b8f0b1746060edf8c1536b2ef17ad0182ee7ce17c6e",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@64.204.147.151:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&host=cloudflare.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_seen": "2026-12-28T08:56:51.117818+00:00",
+      "last_checked": "2026-12-28T20:27:27.165847+00:00",
+      "last_success": "2026-12-28T20:27:27.165850+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "64.204.212.149",
+      "country": "Germany",
+      "country_code": "DE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇩🇪 Германия | VLESS",
+      "ping": 833
+    },
+    {
+      "id": "b90b2c7bf91b10e547e9d8a53b55fe835e1fbd8c2d00fd2bede02a4fdd2aef0d",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@57.128.117.185:52014?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&fp=chrome&type=tcp&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T01:46:22.591585+00:00",
+      "last_seen": "2026-12-28T01:46:22.591585+00:00",
+      "last_checked": "2026-12-28T20:27:27.165842+00:00",
+      "last_success": "2026-12-28T20:27:27.165845+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "57.128.117.185",
+      "country": "France",
+      "country_code": "FR",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇫🇷 Франция | VLESS",
+      "ping": 834
+    },
+    {
+      "id": "1cf9b8d118dec37e5bfe41d5cf67b19e840e3c296cb6196851e9f661a5a0e1d1",
+      "protocol": "vless",
+      "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.244.213.16:52014?&security=reality&flow=xtls-rprx-vision&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&fp=random&sni=cloudflare.com&type=tcp&headerType=none&host=cloudflare.com&path=/#%F0%9F%87%A7%F0%9F%87%B7%20%D0%91%D1%80%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_checked": "2026-12-28T20:27:27.166144+00:00",
+      "last_success": "2026-12-28T20:27:27.166146+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "151.244.215.13",
+      "country": "Brazil",
+      "country_code": "BR",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇧🇷 Бразилия | VLESS",
+      "ping": 850
+    },
+    {
+      "id": "3024695ac183bdb801ad25c576f05041e7a5c8c6b06038698719bef1d93989da",
+      "protocol": "vless",
+      "link": "vless://16006edf-5d81-4b94-9053-87a3c7f7b1f4@144.31.179.104:443?flow=xtls-rprx-vision&security=reality&sni=api.orechkin.store&fp=firefox&pbk=Zrh8lk7L4wkWip7j92LIEjnymNQJpyolDl_9-CqPtUk&sid=a010989006a71b7d#%F0%9F%87%B8%F0%9F%87%AA%20%D0%A8%D0%B2%D0%B5%D1%86%D0%B8%D1%8F%20%7C%20VLESS",
+      "first_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_checked": "2026-12-28T20:27:27.166181+00:00",
+      "last_success": "2026-12-28T20:27:27.166183+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "144.31.179.65",
+      "country": "Sweden",
+      "country_code": "SE",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇸🇪 Швеция | VLESS",
+      "ping": 1001
+    },
+    {
+      "id": "641cceff378cc358941c8e7445164ac5fbd592be1fb2ebb144437af7f26c6280",
+      "protocol": "vless",
+      "link": "vless://8e8aed49-cd8c-4673-9673-28f274a1f861@108.165.184.137:443?flow=xtls-rprx-vision&security=reality&sni=usa.bunakov.site&fp=firefox&pbk=eDY1YyoxhNWwBG3upVuAGL0XbaJTrRId_ZVktZDDfT4&sid=a1b2c3d4e5f6#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20VLESS",
+      "first_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_seen": "2026-12-28T20:26:18.722335+00:00",
+      "last_checked": "2026-12-28T20:27:27.166164+00:00",
+      "last_success": "2026-12-28T20:27:27.166166+00:00",
+      "failures": 0,
+      "status": "working",
+      "ip": "108.165.184.137",
+      "country": "United States",
+      "country_code": "US",
+      "google": true,
+      "telegram": true,
+      "ru_ok": null,
+      "ru_ping": null,
+      "server_name": "🇺🇸 США | VLESS",
+      "ping": 1404
     }
   ],
   "channels": {
     "outlineOpenKey": {
-      "last_message_id": 11778,
-      "last_checked": "2026-12-28T08:56:46.977004+00:00"
+      "last_message_id": 11781,
+      "last_checked": "2026-12-28T20:26:15.170469+00:00"
     }
   },
   "history": {
@@ -1492,7 +752,7 @@
     },
     "737758c4436d566d2a126be24916ebb0b39ecb6d84877d790749c393985beae0": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "b4a70e18556fd2a408b90d224bb6c73cbece0926e4fd874f6b8b4c26ca190b41": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -1544,7 +804,7 @@
     },
     "e373acc20e2820ac844593e0878d1093206ede4c7ba743d80f4419861c2e39e0": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "65de9c11679fd9934f971157cd5439e61276ae6107c0905cdd05d6ecba03fa1e": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -1572,7 +832,7 @@
     },
     "4aad08fdd3408e1e11b020d80f9ffc9f8b40b286361a3dd03044bddd11534f6a": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "70f9edf289e8c49e63544e090c2c16591ec892bbc9b40882ecf86a018efca71d": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -1588,7 +848,7 @@
     },
     "e71ae1e326e6e646f8232bed9b52efd558258a6720f924ec9761d131cffcba77": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "9c8c503c91742dc7020f1df6f13133d2e433db8ab9961ba48d0d05a67487684d": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -1604,7 +864,7 @@
     },
     "6e5a9a10b931e64c98382ce8cb19bd8f97e89dd1edaece651bc5a7367799e596": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "3b4053011436cbb46b3eff9db9ab47f99ca559ab7a7d30dd7ff9736d8e7f63cc": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -1664,7 +924,7 @@
     },
     "12e7f5e2f1aab9382b8e4843ce150fabc1d5e385486ca6f50312788b28564e8f": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "802b620030e2c5999f2a3cd25a4a7a978c4b845836f5d7e6be0f8fde7cd3a17a": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -1676,7 +936,7 @@
     },
     "da0e0371522795e4470e19a96653d52f4b6943d62bb82f04cbac5c1f3647fb37": {
       "first": "2026-12-08T11:09:43.993083+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "2e5ee6fe57ac51fb53f128e275c3ceb43e2ab4a6c186f5f0879d504fa3781dab": {
       "first": "2026-12-08T11:09:43.993083+00:00",
@@ -2816,7 +2076,7 @@
     },
     "a661dc79714cf96225e36f44d008c50a0009165b4e1bf269708a0cf7d52fc1a3": {
       "first": "2026-12-09T00:24:49.937005+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "b4ad35cf8e18a20e683cc414b0206aac75729a8f2712a680caf017f1242ec584": {
       "first": "2026-12-09T00:24:49.937005+00:00",
@@ -2888,7 +2148,7 @@
     },
     "78addf4d8bc653cde62bbf76d9fcac710d12f65b89965744b2068ba8389d5aa4": {
       "first": "2026-12-09T00:24:49.937005+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "5545a36d26c4d3d4f070901d2efae49efc21a5f61052dd01a7156929851d2a66": {
       "first": "2026-12-09T00:24:49.937005+00:00",
@@ -3512,7 +2772,7 @@
     },
     "3cedc3910557a2be2c71f57a0201d230ac4658c729b642fc0ca9749c5f278a32": {
       "first": "2026-12-09T13:51:06.143656+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "89cb957d3d71dfa9814e8c9fbfe29ad30cd0ee1f2e058601a801a8485b726d70": {
       "first": "2026-12-09T13:51:06.143656+00:00",
@@ -3548,7 +2808,7 @@
     },
     "d2f98c6388b065c62f44d0f0ad432da27779f3ab6e3bf4db15507fb54aa1865f": {
       "first": "2026-12-09T13:51:06.143656+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "861abfe523be244a541fe6eb47ad935c67d641b17cfd41e68ecf464405b56588": {
       "first": "2026-12-09T13:51:06.143656+00:00",
@@ -4260,7 +3520,7 @@
     },
     "70aab902be756c9a30a7e1ad9f660b025919260b6d3bdc5e46f2b529bd6ddf88": {
       "first": "2026-12-10T04:46:05.167452+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "7f77c8c70964b7ff528131b55c18a9e00bd6039970ab3c1559a024bd836ad274": {
       "first": "2026-12-10T04:46:05.167452+00:00",
@@ -4304,7 +3564,7 @@
     },
     "2a05590a46e73040ec8d599b4187cce44e711ce7d4e92edfa859062010246cb5": {
       "first": "2026-12-10T04:46:05.167452+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "e13987fd6b552584bd42fd6ad202e9470219dccb0354c68fb9760d7afef1969d": {
       "first": "2026-12-10T04:46:05.167452+00:00",
@@ -5288,7 +4548,7 @@
     },
     "13eb9e77fc0c3d4316cf5810b2c1afed6c2305059b2795fb2b6c79aff8cf76c4": {
       "first": "2026-12-10T21:31:56.678901+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "b91d777b6efab728e26f06281dac266cdfe277c287d6611ce9e4ddfe8fd6fa4c": {
       "first": "2026-12-10T21:31:56.678901+00:00",
@@ -5332,7 +4592,7 @@
     },
     "1c91fd9a8b236079d7ad1ce7bae45dffa267280be469de267dd30643fc91cfd8": {
       "first": "2026-12-10T21:31:56.678901+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "8399998573b08afea379a39979ed23a59b0984e37ce027bdb23b85db28adb80b": {
       "first": "2026-12-10T21:31:56.678901+00:00",
@@ -6032,7 +5292,7 @@
     },
     "e9daf671e51f3ae3413f41ad551bccd90df762ac2bdd90ea990a165f5762dfb5": {
       "first": "2026-12-11T11:13:56.691209+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "816d6316e996f62b630830e9e3d41d9ac964fe2d771c91e9c94ea9ab0a1a70af": {
       "first": "2026-12-11T11:13:56.691209+00:00",
@@ -6052,7 +5312,7 @@
     },
     "c45de2c60467a807d8bd561f623c9116099e52d770429338d2cf137198cd4a50": {
       "first": "2026-12-11T11:13:56.691209+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "763f42a34e8e4a294e232a5e198cc4d06260daf9f1948aa922af4073c5e991c4": {
       "first": "2026-12-11T11:13:56.691209+00:00",
@@ -6204,7 +5464,7 @@
     },
     "eb74b2409cf20651f61c94ce1564bbd1bf1b7ea24f20f287f2d5500c05b224a6": {
       "first": "2026-12-11T11:13:56.691209+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "934bd0db1829db1ab26809454f3e2e6549ffc9dc2e87641a1e191db96a81e611": {
       "first": "2026-12-11T11:13:56.691209+00:00",
@@ -6696,7 +5956,7 @@
     },
     "cbaeb5736b04088a6a18bbfc2440af7d87e4eaf4f8f61222cd83c5583f11f9ba": {
       "first": "2026-12-12T04:40:13.735229+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "c33b6ce6d8394af606c1eb0098ca0080f1cbda475b36298058716580d9470c78": {
       "first": "2026-12-12T04:40:13.735229+00:00",
@@ -6784,7 +6044,7 @@
     },
     "c9cdb589cd730cee7d63f6f0cc79486aa135bda1132446eddc4f621319ed05da": {
       "first": "2026-12-12T04:40:13.735229+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "a2743afcbd2cf0e721e89f99937494a04aa83db8b7d303555a4c97cb5f110456": {
       "first": "2026-12-12T04:40:13.735229+00:00",
@@ -7104,7 +6364,7 @@
     },
     "66c7117bf0e11f7e4ccfef213d4c33ea02549753de3f7644434b37812f997bba": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "a3b673d7bd8f32d57694ce0030c793df36f47a15653a79df32af2d8874d014cb": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7116,7 +6376,7 @@
     },
     "f029d1daa662982d1947f91a713331c84ff647ac28a98ee816c748c87729bfdc": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "22ac175e07f58176e36aecdb2a673617c1a5e422eafdb15b29547d121a2074b1": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7124,11 +6384,11 @@
     },
     "28755a480f83b45395c05d442b4fed88a3303d2e3dc069c7ac4cbd1fb9cad9db": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "88ab0cc51a3f5fb86aa0891d1c3b1c6efb5eb127fb1cab5c91a509442758fd74": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "9dd2c90504d1af92d153001e85684edbac0ae5ab68986ba238a8986677ee0b24": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7136,7 +6396,7 @@
     },
     "e7a12112fc8ca34c1077e617f98ea1a319951f769f3300723644e31710a77a11": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "ad75a411b494ead1d0a1e300c1e74f50e14c3934587922df996eeb612c5dae9f": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7148,7 +6408,7 @@
     },
     "e0c11a0107254fdb250abcbb9e8c626a6ffea510849f1f5e2ea6aef4ad6b9892": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "f41811b285467eddcddf00f1ab44133187cdd9bd67c0c85127291e491ab5a05a": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7164,7 +6424,7 @@
     },
     "304293b940fdc1e6481a8637b20a656c8fc95d68ab8a10dc477ad8d7e95be053": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "e6bc45d08fadb8a0276c7e847757e5648e17be8a0292e52a648320cc41a0fc98": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7172,11 +6432,11 @@
     },
     "df31b09ca8ed14825aa21879d44ab1b8ad59ab49977ca234b2eb861f256fffb4": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "58b7363942cfbd30027fe0daa311b50cb4f6645e096578b4ee4abedf10457b6b": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "2890270402e6eb8d1f974dfb8c51420a66768313153158a51e00e6d6437f282a": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7192,11 +6452,11 @@
     },
     "ec0a1df0ca9197b4074d59db48068504001465a3461efbbf728503b29b2a816d": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "12879fcbfa17ca8c57723305ad4cd559f2ec96036219525c42806409a38e6d6b": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "eb42982a1065308c67159a022fdf777499ef86598a5dcd6d3805eb38de532d59": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7204,11 +6464,11 @@
     },
     "a5a301afe6faea9d87c89e93a80d944e5c24a40b65ff3f1bbce17db74bff552b": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "233b721a5e490fd57179b647e3253e85168a72a9a985983c0a2ab451f00a2441": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "28b4285e0cf1725d4aec0a233319d3aff3fc4a631acd0559b9d175fb3583ad9c": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7216,11 +6476,11 @@
     },
     "edeab283bfc082b098806347cf181a519b33e6043f8575db4ab2bcae4b781a15": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "650990233f9218794a5ef7ba5ece286083165396cec238d1d7ea7307d116756d": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "5fcc04986a1c662ffff575dbdd3aa11c42e1041a14532fe00215d8a3402ee28f": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7228,11 +6488,11 @@
     },
     "8822c8fa6fa127f24502058a41d67906f043a59204fc92a1010d026684e55148": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "e666cf84daf2e1df79f2631b1383a908e8aa7a315e9425169aacdb0ca221d392": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "e40fa1ff970c2ceb1b8699783fa7cca885903cf41c6bfb05760d356e6468042c": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7260,7 +6520,7 @@
     },
     "c2214718d0623bbb9e83944841979f1040b9204165432d5a6a175f4814a373ff": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "05b6cb7e0afb128fefa1b394b1ecbf9873b4af4d8e94318610a1cd8287f29011": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7292,7 +6552,7 @@
     },
     "a9364e3e4fe8a08af58f911343ee12367165f4a297686313d42faa7c13b1d3a2": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "436131e542e37a0ace7555ccf57a3d0f1727764e342a6cc98240c6eb478d2489": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7332,7 +6592,7 @@
     },
     "1bbd210b156a091a52d130b24f5149db35c89fb9b8b93d03196e41716e8ab1f8": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "008567f7e987b91606bb5e268b420633a2f1498112b2cbafa09951e719fd5181": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7364,11 +6624,11 @@
     },
     "d5b7bbab7f38d397a31073a16ef259f5cf59d6e8282b237c3356cf04204837dc": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "4d62368545645e920fa4e632364b3ee5e8fb6202689c1eaaf77808eeeb82df62": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "546a06fe6f3ba27fb61bc4feddcae995876c0cbea7269b5d4eeb7beb67387f8f": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7376,7 +6636,7 @@
     },
     "7f5d83fa7b203ce3a87312cb9e9c81a7e3f96b26cd0711dace7d0e12391c3d32": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "287f46e74fc462f5aa207e76edd73549c0033e30b920a9a8094ebcb1e78ac92e": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7396,7 +6656,7 @@
     },
     "f8451f296dab29fbbae452722e603539a621e80abe98fbd9059e6e660d3fb5d5": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "32b686bc3e30d15e431142417d9e7c8a0039ed8c026161825d4fa654f7bbf81c": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7408,7 +6668,7 @@
     },
     "8ff57dd20e4279f720792d0a495dcb125f3549d3253a3e3108da081288107e6b": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "d6654a8a595475544aa5103ce5d3c96de4cfdc3245d1024bea7b0154b33ccfa3": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7428,7 +6688,7 @@
     },
     "8b9115d77b12408ff9b1cb90c374b076b4fb5612c4fa099f2f9a65d6766ef0d6": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "485044455036e5374df9f03a8bca26e9d3d5aff6e6e9ca24a01855b3e6895ecf": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7440,11 +6700,11 @@
     },
     "10f7457938cdaf780a34af9b33e7b21eaddef131f257bc4f995910cdc27835dc": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "f312fb22fcc6393800502305e12f5b001818a0b512c7dea12addba0b641b4865": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "8e7566ef362ba765e068bb74f34c45990a229052a0353ad1c434afd3c2e3f0bb": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -7460,15 +6720,15 @@
     },
     "d548bcb9ad9de664a26d7277039ffef1daf9406bc7292067b4945bd451ec8597": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "8898172e90329a9f505a1278d20f95d35a228db4236a9dad788b8418e78027b2": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "423218c95a53405e96175d81d4bf4e26ee7e95533614f4e531b9faaf9688dbbe": {
       "first": "2026-12-12T21:10:36.089095+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "e59b4abf5489f5d0296aef03055b1c36946b427a1c2b63a8326981b2ee91cedc": {
       "first": "2026-12-12T21:10:36.089095+00:00",
@@ -32580,7 +31840,7 @@
     },
     "28ff892e4dad9d20a5d391e268009ebf04435042f5df84508094ace40662a346": {
       "first": "2026-12-26T10:41:47.193104+00:00",
-      "last": "2026-12-27T01:04:53.939499+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "b514d7db1d9b2550091aca99264fa741d9a643afb0741f79a60ead6694d96b50": {
       "first": "2026-12-26T10:41:47.193104+00:00",
@@ -37488,7 +36748,7 @@
     },
     "33471f0a561fd6e4478847d0a5de73787bd5b825d180044575b01168a9d95a0c": {
       "first": "2026-12-26T17:02:38.808036+00:00",
-      "last": "2026-12-26T21:09:50.744582+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "7b422401a6c381e33035f6dcee18d2dd87a80c0c435d9c9891c4b8d6611721dd": {
       "first": "2026-12-26T17:02:38.808036+00:00",
@@ -49708,99 +48968,99 @@
     },
     "77745eceaff745a85de6f21b3424ece99330ff1b26edfdc01699eb9a8453432c": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "ad8d1c6f935a1f6008635b69ba03163679729314f7fb919a9bf49a9c3809f2ad": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "1a1b92420a561e293cf0ca10cc0fe6a86cfc0912bc7f46fc28eed18b1fec26ce": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "d7c763870ee4629bf3e3f08ba9ec7eacbb26a8a202bc02523cd814c005444abd": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "138300262e236538fc42bcbc2bcf4e71467b87cc269336686171e857734ff375": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "f9b770d3b772779fd970309190264b03e3886f9a1944e8b54925cda1f051ead8": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "e21850ca0838782c5949c6085e3e1e3a72057b38badb6639ead43f87aa8b6654": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "61d9413d7d28d6b253da2575ff04683a3316a06cde5932d04aad3cd7cc04e06c": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "858f973a8fbf41f82dffd37d4bc6f998e413bec8f938bdbd2ffb719444009f45": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "b084bdf7e0ff62869f2809760d26c2f853baf17ab25ba6bf4f4704697614189b": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "a30d3d268529216fb2ffd7be8e455646259bb3d7a8406f16ae9c5e3ed2c506dd": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "07c68f72ef9ca0f181cdc500b23be8343a43c88a1d503f2dac81ead0b5dcd73a": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "f774b644fc330ceb26783a491dc3b0f124daf7ec6f0230461e3b6a7b652d2bed": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "0659121cebcce571b27f90931347a6800095d655b51bc79d5939e0aa2ec67d60": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "a776189c9ae6acefc50c0a95a5844184b51d98cee1423f31a3930edb3ad7cad1": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "4887dafb0f3b8812ebdfd0a930c9220ad3e4bdd3fdc11e038b548e58576092fd": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "276c139ff3e53da19d89075a849293ca6d259d61469be6517315810a43393a82": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "d01cd2bd336a6e3deacf9a0def569ccd4ed6897c53ad4fd94f3a6bdbc01b9546": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "9fd0c38133ed58c464c10509dc1788cb4e68fd3fd077dfbe29d6988ca3cc124d": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "8996a6f46b534c174a8f589946f4ebeb401be538f3649c45605795cf5d36a9ab": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "1afdc1a7d3807e98ae35bfa63331a4760f71df461329fa9a514b94129cc83279": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "5f00e370455e225a503b8c7b8fcd95e969addd83c8326301c72001d687409244": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "f11b5da50d4962369731506e98ac8cdf871ae0f56902b69a5f55b9cf0ac2bdb2": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "66948f69a15b6ec932d8e78a6238732c52104e5c869734a2b16ebae07d4cd0ba": {
       "first": "2026-12-28T01:46:22.591585+00:00",
-      "last": "2026-12-28T08:56:51.117818+00:00"
+      "last": "2026-12-28T20:26:18.722335+00:00"
     },
     "48a2d9df64e7f9af57f3835d5b96859aea1f5741839260e6cc2d87ef1baef065": {
       "first": "2026-12-28T01:46:22.591585+00:00",
@@ -50321,6 +49581,38 @@
     "60c48fb5e708dc26ab72c5f03c667fce08d9eaa611057f3dba0929f5e5f3cb52": {
       "first": "2026-12-28T08:56:51.117818+00:00",
       "last": "2026-12-28T08:56:51.117818+00:00"
+    },
+    "1cf9b8d118dec37e5bfe41d5cf67b19e840e3c296cb6196851e9f661a5a0e1d1": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "35207a47ede0fb321c5d9aabd164140ab2dcfb59601c72d7097c9c3e8a0aad1a": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "56a2076cc4e7477649d6b4d6251be525de129911ad93cf132c637bf5f61e0aeb": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "641cceff378cc358941c8e7445164ac5fbd592be1fb2ebb144437af7f26c6280": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "1fe657fcf6c9785428a60698de60db18e973c4d616b0c620e99218833ad5d43f": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "214e3c51490b35083f572bccbf0ede198925d8fababa4edeac98853db4f84c56": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "3024695ac183bdb801ad25c576f05041e7a5c8c6b06038698719bef1d93989da": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
+    },
+    "2866be1c23491ac99b78e5f47fe1f102450d19f2e4fed9eff6f5e7f7c971eb01": {
+      "first": "2026-12-28T20:26:18.722335+00:00",
+      "last": "2026-12-28T20:26:18.722335+00:00"
     }
   }
 }
